@@ -1,0 +1,28 @@
+name: live data
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/live.py", ".github/workflows/live.yml"]
+permissions:
+  contents: write
+concurrency: live
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/live.py /tmp/live.json
+      - name: publish to the live branch as one commit
+        run: |
+          git config user.name "live-bot"
+          git config user.email "live-bot@users.noreply.github.com"
+          git checkout --orphan live-new
+          git rm -rfq .
+          cp /tmp/live.json live.json
+          git add live.json
+          git commit -qm "live data"
+          git push -f origin HEAD:live
