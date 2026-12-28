@@ -45,7 +45,7 @@ def news():
                 title = title[: -len(src) - 3]
             key = title[:45]
             hit = "نوة" in title or "بوغاز" in title or ("الأرصاد" in title and any(w in title for w in ("أمواج", "الأمواج", "ملاحة", "أمطار", "رعد", "رياح", "عاصفة")))
-            if now - t > 48 * 3600 or t > now + 3600 or not hit or key in seen or not link.startswith("https://"):
+            if now - t > 48 * 3600 or t > now + 3600 or not hit or "نشرة" in title or key in seen or not link.startswith("https://"):
                 continue
             seen.add(key)
             out.append({"t": int(t), "title": title[:160], "src": src[:40], "url": link})

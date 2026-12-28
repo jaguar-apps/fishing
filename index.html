@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400..800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:dark;--ink:#f2fbfa;--soft:#a9cbd0;--line:#ffffff24;--card:#ffffff12;--red:#ff6a3d;--v2:#7ff0b2;--v1:#ffd166;--v0:#ff9a86;--vu:#c3d3d6}
+:root{color-scheme:dark;--ink:#f2fbfa;--soft:#c6dfe3;--line:#ffffff24;--card:#ffffff12;--red:#ff6a3d;--v2:#7ff0b2;--v1:#ffd166;--v0:#ff9a86;--vu:#c3d3d6}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:#03202a}
 body{margin:0;color:var(--ink);background:linear-gradient(#0b5163,#063b4a 900px,#03202a 2200px);font:16px/1.65 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
@@ -25,9 +25,11 @@ input{font-size:16px;flex:1}input::placeholder{color:var(--soft)}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .on{background:#f2fbfa;color:#063b4a;border-color:#f2fbfa;font-weight:600}
 .main{background:var(--red);border-color:var(--red);color:#2a0b00;font-weight:700}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.soft{color:var(--soft);font-size:15px}
 .ico{width:46px;padding:0;display:grid;place-items:center;flex:none}svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .l2{color:var(--v2)}.l1{color:var(--v1)}.l0{color:var(--v0)}.lu{color:var(--vu)}
+@media(max-width:600px){body{font-size:17px}h2{font-size:24px}main,.in{padding-inline:16px}}
+@media(min-width:900px){main,.in{max-width:820px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -55,12 +57,12 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 #why{max-width:30em;margin:0;font-size:17px;min-height:1.650em}
 #chance{margin-top:10px;font-weight:600}#chance:empty{display:none}
 #salat{margin:16px 0 0;text-align:center;font-size:17px;color:#fff4d6}
-#tq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 22px}#tq button{text-align:start;padding:12px 14px;background:#00000048;border-color:#ffffff60;line-height:1.45}#tq b{display:block;font-size:18px}#tq small{font-size:14px;color:#ffffffd9}
+#tq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 22px}#tq button{text-align:start;padding:12px 14px;background:#00000048;border-color:#ffffff60;line-height:1.45}#tq b{display:block;font-size:18px}#tq small{font-size:15px;color:#ffffffd9}
 #types{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:6px}#types button{padding:8px 6px;line-height:1.35;min-height:56px;font-size:15px}
 #ob{margin-top:14px}#ob p{margin:0 0 6px;font-weight:600}#ob button{background:#00000040;border-color:#ffffff50;padding:6px 14px}#ob .on{background:#f2fbfa}
-#conf{font-size:14px;margin:4px 0 0}#conf:empty{display:none}#cmp h3{font-size:16px;margin:14px 0 4px}
-#ilm{margin:2px 0 0;text-align:center;font-size:14px;color:#ffffffd9}
-#hn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}#hn:empty{display:none}#hn b{display:block;font-size:20px;line-height:1.35}#hn span{font-size:13px}
+#conf{font-size:15px;margin:4px 0 0}#conf:empty{display:none}#cmp h3{font-size:16px;margin:14px 0 4px}
+#ilm{margin:2px 0 0;text-align:center;font-size:15px;color:#ffffffd9}
+#hn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}#hn:empty{display:none}#hn b{display:block;font-size:20px;line-height:1.35}#hn span{font-size:14px}
 #nextB{margin-top:12px;background:#00000040;border-color:#ffffff50;text-align:start}
 #sky{display:block;width:100%;height:190px;margin-top:-6px}
 #w1,#w2,#w3{animation:sw 9s ease-in-out infinite alternate}#w2{animation-duration:12s;animation-direction:alternate-reverse}#fl{animation:bob 3.200s ease-in-out infinite alternate}
@@ -69,6 +71,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 <header id="hero" data-p="night">
  <div class="in">
   <div id="bar"><button id="where"><svg class="i" style="flex:none"><use href="#pin"/></svg><span id="spot">حدد مكانك</span></button>
+   <button class="ico" id="zoom" aria-label="كبّر أو صغّر الكلام">أ+</button>
    <button class="ico" id="fav" aria-label="احفظ في المفضلة" hidden><svg class="i"><use href="#star"/></svg></button></div>
   <p id="salat">اللهم صلِّ وسلم على سيدنا محمد ﷺ</p>
   <p id="ilm">دي توقعات أرصاد، والعلم عند الله. وما التوفيق إلا بالله.</p>
@@ -113,30 +116,30 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 <style>
 #demoTag{background:var(--v1);color:#2b1d00;border-radius:14px;padding:10px 14px;margin-top:16px;font-weight:600}
 #clock{font-size:18px;font-weight:600;margin:0 0 10px}
-#dayTabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}#dayTabs button{flex:none;min-width:92px;padding:8px 10px;line-height:1.45}#dayTabs small{display:block;font-size:13px}#dayTabs .on small{color:#063b4a}
+#dayTabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}#dayTabs button{flex:none;min-width:92px;padding:8px 10px;line-height:1.45}#dayTabs small{display:block;font-size:14px}#dayTabs .on small{color:#063b4a}
 #periods{display:grid;gap:8px;margin-top:10px}
 #periods button{display:block;width:100%;text-align:start;padding:12px 16px;line-height:1.5}
-.pt{display:flex;justify-content:space-between;gap:10px;font-size:18px}.pr{display:block;font-size:14px;color:var(--soft)}.pw{display:block;font-size:15px}
-.pd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pd b{display:block;font-size:16px;line-height:1.35}.pd i{font-style:normal;font-size:13px;color:var(--soft)}
+.pt{display:flex;justify-content:space-between;gap:10px;font-size:18px}.pr{display:block;font-size:15px;color:var(--soft)}.pw{display:block;font-size:15px}
+.pd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.pd b{display:block;font-size:16px;line-height:1.35}.pd i{font-style:normal;font-size:14px;color:var(--soft)}
 #periods .on .pr,#periods .on i,#periods .on .l2,#periods .on .l1,#periods .on .l0,#periods .on .lu{color:#063b4a}
-#hrT{font-size:16px;margin:18px 0 6px}#hrs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}#hrs div{flex:none;width:80px;text-align:center;border-radius:14px;background:var(--card);padding:8px 4px;font-size:14px;line-height:1.55;border-top:4px solid currentColor}#hrs span{display:block;color:var(--ink)}#hrs b{color:var(--ink);font-size:15px}
+#hrT{font-size:16px;margin:18px 0 6px}#hrs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}#hrs div{flex:none;width:80px;text-align:center;border-radius:14px;background:var(--card);padding:8px 4px;font-size:15px;line-height:1.55;border-top:4px solid currentColor}#hrs span{display:block;color:var(--ink)}#hrs b{color:var(--ink);font-size:15px}
 #bestB{width:100%;text-align:start;border-color:var(--v2);margin-bottom:10px}#bestB b{color:var(--v2)}
 #daySum{margin:4px 0 0}
 #read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
 .dial{width:100%;max-width:210px;height:auto;display:block;margin:auto}.dial text{font:600 11px Alexandria,Tahoma,sans-serif;fill:var(--soft);text-anchor:middle}
 #read b{font-size:21px;line-height:1.3;display:block}#read div div{line-height:1.55}
 #nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
-#nums b{display:block;font-size:22px;line-height:1.3}#nums span{font-size:14px;color:var(--soft)}
+#nums b{display:block;font-size:22px;line-height:1.3}#nums span{font-size:15px;color:var(--soft)}
 .li{padding:0;margin:8px 0;list-style:none}.li li{padding:7px 0;border-bottom:1px solid var(--line)}
 </style>
 <style>
 #tideSvg{width:100%;height:150px;display:block}#tideSvg text{font:600 13px Alexandria,Tahoma,sans-serif;fill:var(--ink);text-anchor:middle}
 .tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:8px}.tl b{display:block;font-size:19px;line-height:1.4}
 #hmNow{font-size:26px;font-weight:800;line-height:1.35;margin:0}
-#hmStrip{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px}#hmStrip div{flex:none;width:66px;text-align:center;border-radius:14px;padding:8px 2px;background:var(--card);line-height:1.4;font-size:14px}
+#hmStrip{display:flex;gap:6px;overflow-x:auto;padding:12px 0 6px}#hmStrip div{flex:none;width:66px;text-align:center;border-radius:14px;padding:8px 2px;background:var(--card);line-height:1.4;font-size:15px}
 #hmStrip b{display:block;font-size:19px}#hmStrip .h{background:#1f8f9f}#hmStrip .f{background:#6b4a3a}#hmStrip .t{outline:2px solid #fff;outline-offset:-2px}
-#nwBtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;min-height:64px;padding:10px 16px}#nwBtn small{display:block;color:var(--soft);font-size:14px}
-.nw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}.nw span{color:var(--soft);font-size:14px}.nw.on{background:none;color:var(--v1);border-color:var(--line)}
+#nwBtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:start;min-height:64px;padding:10px 16px}#nwBtn small{display:block;color:var(--soft);font-size:15px}
+.nw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}.nw span{color:var(--soft);font-size:15px}.nw.on{background:none;color:var(--v1);border-color:var(--line)}
 </style>
 <style>
 .b{border-radius:99px;padding:6px 15px}.b.top{border-color:var(--v2)}.b.on.top{border-color:#f2fbfa}
@@ -150,15 +153,28 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
 #logForm{border:1px solid var(--line);border-radius:20px;padding:6px 16px 16px;background:#ffffff0a}
 #logForm h3{font-size:16px;margin:16px 0 8px}#logForm .row button{border-radius:99px}
 .lg{padding:16px 0;border-bottom:1px solid var(--line)}.lg h3{margin:0;font-size:17px;flex:1}
+.qh{font-size:21px!important;line-height:1.45}.qo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.qo button{min-height:56px;font-size:17px;border-radius:14px}.qn{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:18px}.qn button{min-height:54px}.pg{height:6px;border-radius:3px;background:#ffffff24;overflow:hidden}.pg i{display:block;height:100%;background:var(--v2)}
 .stars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}#logForm input{width:100%;margin-top:8px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}.vs span{display:block;font-size:14px;color:var(--soft)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}.vs span{display:block;font-size:15px;color:var(--soft)}
 #sum{font-size:19px;font-weight:600}
 </style>
+<style>
+#nav{position:fixed;inset-inline:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#04242f;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+#nav button{border:0;background:none;padding:6px 2px;min-height:48px;font-size:15px;font-weight:600}
+#app{padding-bottom:20px}body.app #bak{padding-bottom:76px}h2{scroll-margin-top:14px}
+#live{border:1px solid var(--line);border-radius:20px;background:#ffffff12;padding:14px 16px;margin-top:22px}
+#live h2{margin:0 0 6px;font-size:20px}#live .lr{padding:8px 0;border-top:1px solid var(--line)}#live .lr b{display:block;font-size:18px;line-height:1.45}
+#live .hd{display:flex;gap:10px;align-items:center;justify-content:space-between}#liveT{margin:0 0 8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--v2);margin-inline-end:7px}
+.nwz a{display:block;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;line-height:1.5}.nwz small{display:block;color:var(--soft);font-size:15px}
+</style>
+ <div id="nav" role="navigation" aria-label="أقسام الأب"><button data-n="n1">الوقت</button><button data-n="n2">البحر</button><button data-n="n3">السمك</button><button data-n="n4">المد والنوة</button><button data-n="n5">تجربتي</button></div>
  <p id="demoTag" hidden>ده مثال للشرح بأرقام متألفة، مش حالة البحر الحقيقية. ماتنزلش عليه.</p>
  <h2 style="margin-top:22px">مكان الصيد: <span id="typeName"></span></h2>
  <div id="types"></div>
  <p id="typeWhy" class="soft"></p>
- <h2>هتصطاد إمتى؟</h2>
+ <div id="live"><div class="hd"><h2>دلوقتي على الطبيعة</h2><button id="rf">حدّث</button></div><p id="liveT" class="soft" role="status"></p><div id="liveB"></div></div>
+ <h2 id="n1">هتصطاد إمتى؟</h2>
  <p id="clock"></p>
  <button id="bestB" hidden></button>
  <div id="dayTabs"></div>
@@ -166,12 +182,12 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
  <div id="periods"></div>
  <h3 id="hrT"></h3>
  <div id="hrs"></div>
- <h2>البحر في الوقت ده</h2>
+ <h2 id="n2">البحر في الوقت ده</h2>
  <div id="read"><div><svg class="dial" id="dial" viewBox="-14 -8 178 168" role="img" aria-label="بوصلة الريح"></svg><div id="wind"></div></div><div id="wbx"><svg class="dial" id="dial2" viewBox="-14 -8 178 168" role="img" aria-label="بوصلة الموج"></svg><div id="wav"></div></div></div>
  <div id="nums"></div>
  <ul class="li" id="notes"></ul>
 
- <h2>الطُعم</h2>
+ <h2 id="n3">الطُعم</h2>
  <p id="baitTip"></p>
  <p class="soft">دوس على اللي معاك. اللي حواليه خط أخضر هو الأنسب هنا.</p>
  <div class="row" id="baits"></div>
@@ -184,26 +200,28 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
  <p id="gear"></p>
 
  <div id="tideBox">
- <h2>المد والجزر</h2>
+ <h2 id="n4a">المد والجزر</h2>
  <svg id="tideSvg" viewBox="0 0 360 150" role="img" aria-label="منحنى المد والجزر"></svg>
  <div class="tl" id="tideL"></div>
  <p id="tideN" class="soft"></p>
  </div>
- <h2>الحمل والفساد</h2>
+ <h2 id="n4">الحمل والفساد</h2>
  <p id="hmNow"></p>
  <p id="hmTxt"></p>
  <div id="hmStrip"></div>
- <p class="soft">الهجري على تقويم أم القرى، وممكن يفرق يوم عن الرؤية في مصر. الحمل والفساد محسوبين من القمر، وتقريبيين.</p>
+ <p id="hmSrc" class="soft"></p>
+ <p class="soft">الهجري على تقويم أم القرى، وممكن يفرق يوم عن الرؤية في مصر.</p>
  <h2>النوات</h2>
  <button id="nwBtn" aria-expanded="false"></button>
  <p id="nwReal"></p>
+ <div id="nwNews" class="nwz"></div>
  <div id="nwList" hidden></div>
 
  <h2>المصادر متفقة؟</h2>
  <p id="agree"></p>
  <div id="cmp"></div>
 
- <h2>سجّل تجربتك</h2>
+ <h2 id="n5">سجّل تجربتك</h2>
  <div id="logForm"></div>
  <div id="logBox" hidden>
  <h2>تجاربي</h2>
@@ -218,7 +236,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
  <p id="aid"></p>
 
  <div id="foot" class="soft">
-  <p><b>دليل الصياد، نسخة 2.3</b> (28 ديسمبر 2026)</p>
+  <p><b>دليل الصياد، نسخة 2.4</b> (28 ديسمبر 2026)</p>
   <p id="src"></p>
   <h2>المراجع</h2>
   <p>التوقعات دي مجهود بشر ونماذج أرصاد، مش حقيقة مؤكدة. الغيب لا يعلمه إلا الله، والرزق والتوفيق بالله سبحانه وتعالى. تحذيرات الأرصاد والموانئ الرسمية أهم من الأب.</p>
@@ -226,9 +244,11 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset
   <ol>
    <li>الريح والموج والمد وحرارة المية: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>، وبتجمع نماذج ECMWF وGFS والأرصاد الفرنسية (CC BY 4.0).</li>
    <li>مقارنة الريح: <a href="https://www.met.no/en" target="_blank" rel="noopener">الأرصاد النرويجية MET Norway</a> (CC BY 4.0).</li>
+   <li>القياس الحقيقي: محطات أرصاد المطارات (METAR) عن طريق <a href="https://aviationweather.gov/" target="_blank" rel="noopener">aviationweather.gov</a>، وبيتجدد كل نص ساعة تقريبًا.</li>
+   <li>أخبار النوات: عناوين من <a href="https://news.google.com/" target="_blank" rel="noopener">أخبار جوجل</a>، والحق لأصحابها. دوس على الخبر تقراه من مصدره.</li>
    <li>الخرايط ونوع المكان: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</li>
    <li>النوات: <a href="https://khabarwkhedma.com/alexandria-nawaat-schedule-2026-2027/" target="_blank" rel="noopener">جدول نوات إسكندرية 2026/2027</a>، ومواعيده تقليدية وتقريبية.</li>
-   <li>القمر والحمل والفساد: حساب فلكي تقريبي. والهجري على تقويم أم القرى.</li>
+   <li>الحمل والفساد: من حركة المد المتوقعة، ومعاها حساب القمر. والهجري على تقويم أم القرى.</li>
    <li>أنواع الطُعم: <a href="https://www.youm7.com/story/2021/4/26/%D8%B1%D8%A7%D9%85%D9%89-%D8%AA%D8%A7%D8%AC%D8%B1-%D8%A3%D8%AF%D9%88%D8%A7%D8%AA-%D8%B5%D9%8A%D8%AF-%D8%A8%D8%AF%D9%85%D9%8A%D8%A7%D8%B7-%D8%A7%D9%84%D8%AC%D9%85%D8%A8%D8%B1%D9%89-%D8%A7%D9%84%D8%AD%D9%89-%D8%A3%D9%81%D8%B6%D9%84-%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9-%D9%84%D8%B5%D9%8A%D8%AF/5293998" target="_blank" rel="noopener">حوار اليوم السابع مع تاجر أدوات صيد في دمياط</a>، ومواقع صيد مصرية.</li>
    <li>مواسم السمك: <a href="https://almlook.com/" target="_blank" rel="noopener">ملوك الصيد</a> ومواقع صيد، مع قواعد عامة من عندنا.</li>
    <li>إسعافات اللسعات: <a href="https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/" target="_blank" rel="noopener">الصحة البريطانية NHS</a>.</li>
@@ -302,12 +322,13 @@ function moon(t){const P=29.530588853,a=(((t-Date.UTC(2000,0,6,18,14))/864e5)%P+
  return{a,f:a/P,lit:(1-Math.cos(2*Math.PI*a/P))/2,k:near<=3.5?'حمل':nq<=2.2?'فساد':'انتقالي',nm:a<1.5||a>P-1.5?'محاق':a<q-1.5?'هلال':a<q+1.5?'تربيع أول':a<P/2-1.5?'أحدب متزايد':a<P/2+1.5?'بدر':a<3*q-1.5?'أحدب متناقص':a<3*q+1.5?'تربيع أخير':'هلال آخر الشهر'}}
 async function forecast(s){
  const q=`latitude=${s.lat}&longitude=${s.lon}&timezone=auto&timeformat=unixtime&past_days=1&forecast_days=8`;
- const [a,b,c,e,wm]=await Promise.allSettled([
+ const [a,b,c,e,wm,tl]=await Promise.allSettled([
   J('https://api.open-meteo.com/v1/forecast?'+q+'&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,pressure_msl'),
   J('https://marine-api.open-meteo.com/v1/marine?'+q+'&hourly=wave_height,wave_period,wave_direction,sea_surface_temperature,sea_level_height_msl&cell_selection=sea'),
   J(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${s.lat.toFixed(3)}&lon=${s.lon.toFixed(3)}`),
   J('https://api.open-meteo.com/v1/forecast?'+q+'&hourly=wind_speed_10m,precipitation&models=ecmwf_ifs025,gfs_seamless,icon_seamless'),
-  J('https://marine-api.open-meteo.com/v1/marine?'+q+'&hourly=wave_height&models=ecmwf_wam025,meteofrance_wave,ncep_gfswave025&cell_selection=sea')]);
+  J('https://marine-api.open-meteo.com/v1/marine?'+q+'&hourly=wave_height&models=ecmwf_wam025,meteofrance_wave,ncep_gfswave025&cell_selection=sea'),
+  J(`https://marine-api.open-meteo.com/v1/marine?latitude=${s.lat}&longitude=${s.lon}&timezone=auto&timeformat=unixtime&past_days=8&forecast_days=8&hourly=sea_level_height_msl&cell_selection=sea`)]);
  const M=new Map(),put=(t,o)=>M.set(t,Object.assign(M.get(t)||{t},o)),src=[];let off=-new Date().getTimezoneOffset()*6e4;
  if(c.status==='fulfilled'){src.push('MET Norway');for(const x of c.value.properties.timeseries){const d=x.data.instant.details,sy=x.data.next_1_hours?.summary.symbol_code||'';put(Date.parse(x.time),{nw:d.wind_speed*3.6,wind:d.wind_speed*3.6,dir:d.wind_from_direction,pr:d.air_pressure_at_sea_level,air:d.air_temperature,th:/thunder/.test(sy),rn:/rain|sleet/.test(sy),mr:x.data.next_1_hours?.details?.precipitation_amount})}}
  if(a.status==='fulfilled'){src.push('Open-Meteo');off=a.value.utc_offset_seconds*1e3;const h=a.value.hourly;h.time.forEach((t,i)=>put(t*1e3,{wind:h.wind_speed_10m[i],gust:h.wind_gusts_10m[i],dir:h.wind_direction_10m[i],pr:h.pressure_msl[i],air:h.temperature_2m[i],rp:h.precipitation_probability[i],th:h.weather_code[i]>=95}))}
@@ -319,7 +340,9 @@ async function forecast(s){
  {const K=[...M.keys()],all1=x=>x?[...(x.pm||[]),...(x.mr!=null?[x.mr]:[])]:[];const E=new Map();
   for(const t of K){const n=all1(M.get(t)).length;if(!n)continue;const L=[t-HR,t,t+HR].map(z=>all1(M.get(z)));let c=0;for(let i=0;i<n;i++)if(L.some(a=>(a[i]??0)>=.1))c++;E.set(t,[c,n])}
   for(const[t,[c,n]]of E){const x=M.get(t);x.rc=c;x.rk=n;if(n>1)x.rp=Math.max(x.rp??0,Math.round(c/n*100));delete x.pm;delete x.mr}}
- return{r:[...M.values()].filter(x=>x.wind!=null).sort((x,y)=>x.t-y.t).slice(0,230),off,src,at:Date.now()}}
+ // مدى المد لكل يوم من حركة المية نفسها، بعد شيل تأثير الريح البطيء
+ let tr=null;if(tl.status==='fulfilled'){const h=tl.value.hourly,v=h.sea_level_height_msl,G={};h.time.forEach((t,i)=>{if(i<12||i>v.length-13)return;const w=v.slice(i-12,i+13);if(w.some(x=>x==null))return;const k=Math.floor((t*1e3+off)/864e5);(G[k]??=[]).push(v[i]-w.reduce((a,x)=>a+x,0)/25)});tr={};for(const k in G)if(G[k].length>=20)tr[k]=Math.round((Math.max(...G[k])-Math.min(...G[k]))*1000)/10;if(Object.keys(tr).length<11)tr=null}
+ return{tr,r:[...M.values()].filter(x=>x.wind!=null).sort((x,y)=>x.t-y.t).slice(0,230),off,src,at:Date.now()}}
 function fake(){const n=Math.floor(Date.now()/HR)*HR;return{off:-new Date().getTimezoneOffset()*6e4,at:Date.now(),src:['مثال للشرح'],r:Array.from({length:220},(_,i)=>{const t=n+(i-24)*HR,k=Math.max(0,i-24),u=Math.min(1,k/14);return{t,wind:12+18*u,nw:13+17*u,ec:12+18*u,gf:14+17*u,gust:19+27*u,dir:270,pr:1016-k*.3,air:18-3*u,rp:10+40*u,wave:.5+1.1*u,per:5+2*u,wd:300,sst:19,lvl:.2*Math.sin(t/HR/12.42*2*Math.PI)}})}}
 
 /* ---------- نوع المكان من خريطة OSM ---------- */
@@ -352,18 +375,41 @@ const gap=r=>{const a=[r.ec,r.gf,r.nw].filter(x=>x!=null);return a.length>1?Math
 const wmx=r=>Math.max(...[r.wave,r.we,r.wf,r.wg].filter(x=>x!=null),-1),wsp=r=>{const a=[r.we,r.wf,r.wg].filter(x=>x!=null);return a.length>1?Math.max(...a)-Math.min(...a):0};
 function lev(r,t){if(r.th)return 0;const g=r.gust??r.wind*1.5;if(g>40)return 0;let v=g>25||(gap(r)>10&&Math.max(r.ec??0,r.gf??0,r.nw??0)>20)?1:2;if(t!=='nile'){if(r.wave==null)return -1;const[l,h]=lim(t);if(r.wave>h)return 0;if(r.wave>l||wmx(r)>h||(r.per>=9&&r.wave>.5))v=1}if((r.rp??0)>=60||r.rn)v=Math.min(v,1);return v}
 function cost(r,t){return(2-lev(r,t))*100+(r.gust??r.wind*1.5)*.8+(t==='nile'?0:(r.wave??1)*25)+(r.rp??0)*.1}
+// الحمل والفساد: من مدى المد الفعلي لو موجود، وإلا من القمر
+function hm(d){const T1=D?.tr;if(T1&&T1[d]!=null){const V=Object.values(T1),a=Math.min(...V),b=Math.max(...V);if(b-a>=3){const x=(T1[d]-a)/(b-a);return x>=.62?'حمل':x<=.38?'فساد':'انتقالي'}}return moon(d*864e5+12*HR-D.off).k}
+/* ---------- الواقع دلوقتي ---------- */
+let LV=null,CUR=null,tL=0,tC=0,tD=0;
+const SN={HEPS:'مطار بورسعيد',HEBA:'مطار برج العرب',HEAX:'مطار برج العرب',HEMM:'مطار مطروح',HEAR:'مطار العريش',HECA:'مطار القاهرة',HEGN:'مطار الغردقة',HESH:'مطار شرم الشيخ',HEAL:'مطار العلمين'};
+const ago=t=>{const s1=Math.max(0,(Date.now()-t)/1e3);const n=Math.floor(s1/10)*10;return s1<10?'دلوقتي حالًا':s1<60?(n===10?'من 10 ثواني':`من ${n} ثانية`):s1<5400?`من ${Math.round(s1/60)} دقيقة`:`من ${hs(Math.round(s1/3600))}`};
+const med=()=>spot&&spot.lat>30.6&&spot.lat<32.6&&spot.lon>24.5&&spot.lon<34.5;
+function station(){if(!LV||!spot||demo)return null;return LV.metar.map(m=>({...m,km:dist(m.lat,m.lon,spot.lat,spot.lon)})).filter(m=>m.km<=130&&Date.now()/1e3-m.t<3*3600&&m.wind!=null).sort((a,b)=>a.km-b.km)[0]||null}
+const warns=()=>!LV||demo||!med()?[]:LV.news.filter(x=>Date.now()/1e3-x.t<30*3600&&/اضطراب|تحذر|تحذير|تضرب|يغلق|إغلاق|غلق/.test(x.title)&&/بحر|أمواج|الأمواج|ملاحة|بوغاز|نوة/.test(x.title));
+async function pullLive(){tL=Date.now();try{const j=await J('https://raw.githubusercontent.com/jaguar-apps/fishing/live/live.json?'+Math.floor(Date.now()/3e5),{},9000);const N=x=>typeof x==='number'&&isFinite(x)?x:null;LV={at:N(j.at)||0,metar:(j.metar||[]).filter(m=>N(m.lat)!=null&&N(m.lon)!=null&&N(m.t)).map(m=>({id:String(m.id),t:m.t,lat:m.lat,lon:m.lon,wind:N(m.wind),gust:N(m.gust),dir:N(m.dir),temp:N(m.temp),wx:String(m.wx||'')})),news:(j.news||[]).filter(x=>N(x.t)&&/^https:\/\//.test(x.url)&&!/نشرة/.test(x.title)).map(x=>({t:x.t,title:String(x.title),src:String(x.src),url:x.url}))};return true}catch{return false}}
+async function pullCur(){tC=Date.now();const s0=spot;try{const j=await J(`https://api.open-meteo.com/v1/forecast?latitude=${s0.lat}&longitude=${s0.lon}&timeformat=unixtime&current=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m`,{},9000);if(s0!==spot)return false;const c=j.current;CUR={id:s0.id,t:c.time*1e3,got:Date.now(),wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:c.wind_direction_10m,air:c.temperature_2m,mm:c.precipitation,code:c.weather_code};return true}catch{return false}}
+async function pullD(){tD=Date.now();const s0=spot,me=seq;try{const d=await forecast(s0);if(me!==seq)return false;const c=curP;D=d;db.set('F'+s0.id,d);const q=periods();sel=Math.max(0,q.findIndex(x=>x.k+x.d===c));return true}catch{return false}}
+let busy=false;
+async function pulse(force){
+ if(busy||!spot||demo||!D||document.hidden||navigator.onLine===false){liveT();return}
+ const n=Date.now(),W=[];if(force||n-tC>5*6e4||CUR?.id!==spot.id&&n-tC>15e3)W.push(pullCur());if(force||n-tL>5*6e4)W.push(pullLive());if(force&&n-D.at>6e4||n-D.at>30*6e4&&n-tD>3*6e4)W.push(pullD());
+ if(W.length){busy=true;liveT();const ok=await Promise.all(W);busy=false;if(ok.some(Boolean)&&spot&&D)render()}liveT()}
+function liveT(){if(!spot||!D)return;const t=CUR?.id===spot.id?CUR.got:D.at;$('liveT').replaceChildren(el('span',null,'dot'),demo?'مثال للشرح.':busy?'بيحدّث الأرقام…':navigator.onLine===false?`مفيش نت. آخر تحديث ${ago(t)}.`:`اتحدّث ${ago(t)}، وبيتحدّث لوحده.`)}
+function live(t){const L=[],m=station(),row=(h1,b,x)=>{const e=el('div',null,'lr');e.append(el('span',h1,'soft'),el('b',b));if(x)e.append(el('span',x,'soft'));L.push(e)},dn=d=>d==null?'':` ${WN[((Math.round(d/45)%8)+8)%8]} (${WE[((Math.round(d/45)%8)+8)%8]})`;
+ if(m)row(`قياس حقيقي، ${SN[m.id]||m.id}، على بعد ${Math.round(m.km)} كم`,`ريح ${n0(m.wind)} كم/س${dn(m.dir)}${m.gust?'، هبات '+n0(m.gust):''}${m.temp!=null?'، '+n0(m.temp)+'°':''}${/TS/.test(m.wx)?'، رعد':/RA|DZ/.test(m.wx)?'، مطر':''}`,`اتقاس ${ago(m.t*1e3)}. مكانك ممكن يختلف عنه.`);
+ if(CUR?.id===spot.id)row('تقدير مكانك دلوقتي',`ريح ${n0(CUR.wind)} كم/س${dn(CUR.dir)}، هبات ${n0(CUR.gust)}، ${n0(CUR.air)}°${CUR.mm>0?'، مطر':''}`,'من نماذج الأرصاد، مش جهاز قياس.');
+ const w=warns();if(w.length)row('تحذير في الأخبار',w[0].title,`${w[0].src}، ${ago(w[0].t*1e3)}`);
+ if(!m&&!demo&&LV)L.push(el('p','مفيش محطة قياس قريبة شغالة دلوقتي، فاعتمد على التقدير وعينك.','soft'));$('liveB').replaceChildren(...L);liveT()}
 function sunOf(t){const d0=dk(t)*864e5-D.off;return sun(d0,spot.lat,spot.lon)}
 function slot(t){const[a,b]=sunOf(t);return t<a-1.5*HR||t>=b+HR?'night':t<a+2*HR?'dawn':t<b-2*HR?'day':'dusk'}
 let OB=db.get('obs',[]);
 const obNow=()=>{const o=OB[0];if(demo||!o||!spot||dist(o.lat,o.lon,spot.lat,spot.lon)>5)return null;const m=(Date.now()-o.t)/6e4;return o.w==='th'&&m<30||o.w==='rain'&&m<90||o.w==='ok'&&m<60?o:null};
 function obs(w,r){const o=obNow();if(o&&o.w===w)OB.shift();else OB.unshift({t:Date.now(),lat:spot.lat,lon:spot.lon,w,rp:r?.rp??null,rc:r?.rc??null});OB=OB.slice(0,200);db.set('obs',OB);render()}
-const why1=(p,t)=>p.ob==='th'?'انت قلت فيه رعد أو برق. ابعد عن المية والبوصة، واستنى 30 دقيقة بعد آخر رعد':p.ob==='rain'&&p.b.v>0?'انت قلت بتمطر عندك دلوقتي':reason(p.b.w,t);
+const why1=(p,t)=>p.ob==='th'?'انت قلت فيه رعد أو برق. ابعد عن المية والبوصة، واستنى 30 دقيقة بعد آخر رعد':p.ob==='rain'&&p.b.v>0?'انت قلت بتمطر عندك دلوقتي':p.wn?p.wn:reason(p.b.w,t);
 function periods(){
  const now=Date.now(),d0=dk(now)*864e5-D.off,L=[],td=dk(now),t=T();
  for(let i=-1;i<7;i++){const o=d0+i*864e5,[a,b]=sun(o,spot.lat,spot.lon),[c]=sun(o+864e5,spot.lat,spot.lon);L.push(['am','الصبح',a-1.5*HR,o+12*HR],['pm','العصر والمغرب',o+12*HR,b+HR],['night','الليل',b+HR,c-1.5*HR])}
  return L.filter(p=>p[3]>now+6e5&&dk(Math.max(p[2],now))<=td+6).map((p,i)=>{const from=Math.max(p[2],now),W=D.r.filter(r=>r.t>=from-HR*.99&&r.t<p[3]);let b=null;
   for(let k=0;k<Math.max(1,W.length-1)&&W.length;k++){const w=W.slice(k,k+2),c=Math.max(...w.map(r=>cost(r,t)));if(!b||c<b.c)b={c,w,v:Math.min(...w.map(r=>lev(r,t)))}}
-  const nw1=i===0&&p[2]<=now,o=nw1&&b?obNow():null;if(o?.w==='th')b.v=0;else if(o?.w==='rain')b.v=Math.min(b.v,1);return{k:p[0],n:p[1],a:p[2],z:p[3],d:dk(Math.max(p[2],now)),now:nw1,b,R:W,ob:o?.w}})}
+  const nw1=i===0&&p[2]<=now,o=nw1&&b?obNow():null;if(o?.w==='th')b.v=0;else if(o?.w==='rain')b.v=Math.min(b.v,1);let wn=null;if(b&&b.v>1){const st=nw1?station():null;if(t&&t!=='nile'&&p[2]<now+18*HR&&dk(Math.max(p[2],now))===td&&warns().length){b.v=1;wn='فيه تحذير في الأخبار من اضطراب البحر أو نوة'}else if(st&&(st.gust??0)>40){b.v=1;wn=`محطة ${SN[st.id]||st.id} قايسة هبات ${n0(st.gust)} كم/س`}else if(st&&st.wind-b.w[0].wind>12){b.v=1;wn=`الريح المقاسة في ${SN[st.id]||st.id} أقوى من التوقع، ${n0(st.wind)} كم/س`}}return{k:p[0],n:p[1],a:p[2],z:p[3],d:dk(Math.max(p[2],now)),now:nw1,b,R:W,ob:o?.w,wn}})}
 // عكارة محتملة: تخمين من الموج والمطر، مش قياس
 function mudOf(R,t0,t){const B=R.filter(x=>x.t<=t0+HR&&x.t>=t0-24*HR),w=Math.max(0,...B.map(x=>x.wave??0)),rn=B.filter(x=>(x.rp??0)>=60||x.rn).length,W=[];if(!B.length)return null;
  if(t!=='nile'&&w>.8)W.push(`الموج وصل ${n1(w)} متر`);if(rn>=2)W.push('فيه احتمال مطر');const v=t==='nile'?(rn>=2?1:0):w>1.4?2:w>.8||rn>=2?1:0;return{v,why:W.join(' و')}}
@@ -409,7 +455,7 @@ function render(){
   a.append(el('b',x.now?`دلوقتي (${x.n})`:x.n),el('b',q<0?'مش مؤكد':VS[q],LC(q)));
   c.append(...[[t==='nile'?rg(mm(x.R,gu),n0):rg(mm(x.R,y=>y.wave),n1),t==='nile'?'هبات كم/س':'موج متر'],[rg(mm(x.R,y=>y.wind),n0),'ريح كم/س'],[rg(mm(x.R,y=>y.air),n0)+'°','الجو'],[n0(mm(x.R,y=>y.rp)?.[1])+'%','مطر']].map(([m,l])=>{const e=el('span');e.append(el('b',m),el('i',l));return e}));
   b.append(a,el('span',(x.now?'لحد ':`من ${tm(x.a)} لـ`)+tm(x.z)+z,'pr'));if(t&&x.b)b.append(el('span',why1(x,t)+'.','pw'));b.append(c);b.onclick=()=>{sel=i;render()};return b}));
- $('hrT').textContent=`ساعة بساعة، ${p.n}`;$('hrs').replaceChildren(...p.R.map(x=>{const e=el('div',null,LC(t?lev(x,t):-1));e.append(el('b',say(Math.max(x.t,p.now?Math.floor(Date.now()/HR)*HR:x.t))),el('span',n0(x.air)+'°'),el('span','ريح '+n0(x.wind)));if(t!=='nile')e.append(el('span','موج '+n1(x.wave)));e.append(el('span','مطر '+(x.rp==null?'؟':n0(x.rp)+'%')));return e}));
+ $('hrT').textContent=`ساعة بساعة، ${p.n}`;const hs1=$('hrs').scrollLeft;$('hrs').replaceChildren(...p.R.map(x=>{const e=el('div',null,LC(t?lev(x,t):-1));e.append(el('b',say(Math.max(x.t,p.now?Math.floor(Date.now()/HR)*HR:x.t))),el('span',n0(x.air)+'°'),el('span','ريح '+n0(x.wind)));if(t!=='nile')e.append(el('span','موج '+n1(x.wave)));e.append(el('span','مطر '+(x.rp==null?'؟':n0(x.rp)+'%')));return e}));$('hrs').scrollLeft=hs1;
  // الريح
  const ix=((Math.round(r.dir/45)%8)+8)%8,fl=flow(r);
  const DL=(d,c,on)=>`<circle cx="75" cy="75" r="50" fill="#ffffff0d" stroke="#ffffff40"/>`+WN.map((x,i)=>{const a=i*Math.PI/4,X=75+66*Math.sin(a),Y=73-64*Math.cos(a);return`<text x="${X}" y="${Y}"${i===on?' style="fill:#fff"':''}>${x}<tspan x="${X}" dy="12">${WE[i]}</tspan></text>`}).join('')+(d==null?'':`<g transform="rotate(${+d||0} 75 75)"><path d="M75 34V100" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M75 115 62 93h26z" fill="${c}"/></g>`);
@@ -421,13 +467,13 @@ function render(){
  const i0=D.r.indexOf(r),tr=D.r[i0+1]?.lvl!=null&&r.lvl!=null?D.r[i0+1].lvl-r.lvl:null;let nx=null;
  if(t!=='nile')for(let i=i0+1;i<D.r.length-1&&i<i0+14;i++){const a=D.r[i-1].lvl,b=D.r[i].lvl,c=D.r[i+1].lvl;if(a==null||b==null||c==null)break;if(b>a&&b>=c){nx='أعلى مد حوالي '+say(D.r[i].t);break}if(b<a&&b<=c){nx='أقل جزر حوالي '+say(D.r[i].t);break}}
  const pp=D.r[i0-3]?.pr,dp=pp!=null&&r.pr!=null?r.pr-pp:null;
- const N=[t==='nile'?null:[r.sst==null?'؟':n0(r.sst)+'°','المية (تقديري)'],t==='nile'?null:[tr==null?'؟':Math.abs(tr)<.015?'واقفة':tr>0?'طالعة':'نازلة','المية'],[m.k,m.nm],[dp==null?'؟':dp<-1.5?'بينزل':dp>1.5?'بيطلع':'ثابت','الضغط'],[n0(r.air)+'°','الجو'],r.rp==null?null:[n0(r.rp)+'%','المطر']].filter(Boolean);
+ const N=[t==='nile'?null:[r.sst==null?'؟':n0(r.sst)+'°','المية (تقديري)'],t==='nile'?null:[tr==null?'؟':Math.abs(tr)<.015?'واقفة':tr>0?'طالعة':'نازلة','المية'],[hm(p.d)==='انتقالي'?'بينهم':hm(p.d),'حمل أو فساد'],[dp==null?'؟':dp<-1.5?'بينزل':dp>1.5?'بيطلع':'ثابت','الضغط'],[n0(r.air)+'°','الجو'],r.rp==null?null:[n0(r.rp)+'%','المطر']].filter(Boolean);
  $('nums').replaceChildren(...N.map(([a,b])=>{const e=el('div');e.append(el('b',a),el('span',b));return e}));
  // فرصة الصيد منفصلة عن الأمان
  const mo=new Date(r.t+D.off).getUTCMonth()+1,eg=spot.lat>30.6&&spot.lat<32.6&&spot.lon>24.5&&spot.lon<34.5,wv=r.wave??.5;
  const F=!eg||!t?[]:FISH.filter(f=>f.p.includes(t)&&f.m.includes(mo)).map(f=>{const have=f.b.filter(b=>S.baits.includes(b)),fit=t==='nile'||(wv>=f.w[0]&&wv<=f.w[1]),act=f.a.some(a=>(p.k==='am'?['dawn','day']:p.k==='pm'?['day','dusk']:['night']).includes(a));return{f,have,fit,act,s:fit*2+act*2+(have.length?6:0)+(f.live&&S.alive&&have.some(isS)?2:0)}}).sort((a,b)=>b.s-a.s);
  let c=0;const no=[];if(F.filter(x=>x.fit&&x.act).length>=2)c++;if(t!=='nile'&&tr!=null&&Math.abs(tr)>=.015){c++;no.push('المية بتتحرك، وده كويس للصيد.')}if(p.sc==='dawn'||p.sc==='dusk'){c++;no.push('وقت الشروق أو الغروب غالبًا أنشط.')}
- if(t!=='nile'&&m.k==='حمل')no.push('إحنا في الحمل، فالتيار ممكن يبقى أقوى.');if(t!=='nile'&&m.k==='فساد')no.push('إحنا في الفساد، فحركة المية أضعف.');
+ const hk=hm(p.d);if(t!=='nile'&&hk==='حمل')no.push('إحنا في الحمل، فالتيار ممكن يبقى أقوى.');if(t!=='nile'&&hk==='فساد')no.push('إحنا في الفساد، فحركة المية أضعف.');
  if(fl==='x')no.push('الريح ماشية مع الشط، فالخيط هيتجرف.');if(fl==='on'&&r.wind>15)no.push('الريح داخلة عليك، فالرمي أصعب والموج بيزيد.');if(fl==='off')no.push('الريح في ضهرك. ماتنزلش المية ولا تركب عوامة.');
  if(dp!=null&&dp<-3)no.push('الضغط بينزل بسرعة، والجو ممكن يقلب.');
  const C=[['ECMWF',r.ec],['GFS',r.gf],['النرويج',r.nw]].filter(x=>x[1]!=null),sp=C.length?Math.max(...C.map(x=>x[1]))-Math.min(...C.map(x=>x[1])):0;
@@ -444,11 +490,11 @@ function render(){
  $('chance').textContent=!t||!eg||v===0?'':'فرصة الصيد: '+['ضعيفة','متوسطة','كويسة','واعدة'][c];
  // العدة
  $('gear').textContent=!t?'':v===0?'مش وقت نزول. وفّر الطُعم لوقت أهدى.':t==='nile'?(g>30?'الريح هتحرك الفلة. ارمي حداف خفيف 30–50 جرام.':'فلة خفيفة، أو حداف 30–50 جرام على القاع.'):t==='sand'?(w>.7||g>25?'ارمي حداف بتقل بمخالب 120–150 جرام. الفلة مش هتثبت.':'ارمي حداف بتقل 80–100 جرام.'):(w>.5||g>25?'ارمي حداف، الفلة هتتجرف على الصخر. البس جزمة مابتزحلقش وابعد عن الطرف.':'ارمي فلة جنب الصخور، أو حداف لبعيد. البس جزمة مابتزحلقش.');
- tideHamal(t,p,r);
+ document.body.classList.add('app');live(t);tideHamal(t,p,r);
  baits(t,F);
  $('fish').replaceChildren(...(!eg?[el('p','ترشيحات السمك متظبطة على ساحل مصر على المتوسط والدلتا بس. الطقس والبحر شغالين هنا عادي.')]:!t?[el('p','جاوب على سؤال "انت واقف على إيه؟" اللي فوق الأول.')]:!F.length?[el('p','مفيش ترشيح واضح للشهر ده في المكان ده.')]:(()=>{const card=({f,have,fit,act})=>{const e=el('div',null,'fish'),d=el('div');d.append(el('h3',f.n),el('p',(have.length?'من اللي معاك: '+have.slice(0,3).join(' أو ')+(f.live&&have.some(isS)?(S.alive?'، والحي أحسن حاجة ليه':'، ولو حي يبقى أحسن'):''):'جيبله: '+f.b.slice(0,3).join(' أو '))+'. '+f.t+'.'),el('p',f.x+(fit?'':' الموج دلوقتي مش الأنسب ليه.')+(act?'':' نشاطه أقل في الفترة دي.'),'soft'));e.append(pic(f),d);return e},A=F.filter(x=>x.have.length),B=F.filter(x=>!x.have.length),o=[];
   if(A.length)o.push(el('p','على حسب الطُعم اللي معاك:'),...A.slice(0,6).map(card));if(S.baits.length&&!A.length)o.push(el('p','الطُعم اللي اخترته مش مناسب لسمك الموسم هنا.'));if(B.length)o.push(el('p',S.baits.length?'لو جبت طُعم تاني:':'اختار الطُعم اللي معاك من فوق، وده السمك اللي في موسمه هنا:'),...B.slice(0,A.length?3:6).map(card));return o})()));
- risks(t,r,w,g,fl,p,eg);photos();if(!$('logForm').contains(document.activeElement)||document.activeElement.tagName!=='INPUT')form();logs();
+ risks(t,r,w,g,fl,p,eg);photos();if(!nw&&!$('logForm').querySelector('button:disabled'))form();logs();
  if(D.upd)$('why').textContent+=' بحدّث الأرقام…';
  const age=Math.round((Date.now()-D.at)/HR);$('src').textContent=`المصدر: ${D.src.join(' و')}. آخر تحديث: ${new Date(D.at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}.${D.old?' مفيش نت، ودي آخر أرقام محفوظة'+(age?' من '+hs(age):'')+'.':''}`;
  if(D.old)$('why').textContent+=' مفيش نت، ودي آخر أرقام محفوظة.'}
@@ -475,22 +521,27 @@ function tideHamal(t,p,r){
  const now=Date.now(),k0=p.d,A=D.r.filter(x=>dk(x.t)===k0&&x.lvl!=null),all=D.r;$('tideBox').hidden=t==='nile';
  if(t!=='nile'){const E=[];all.forEach((x,i)=>{const a=all[i-1]?.lvl,b=x.lvl,c=all[i+1]?.lvl;if(a==null||b==null||c==null)return;const hi=b>a&&b>=c,lo=b<a&&b<=c;if(!hi&&!lo)return;const q=a-2*b+c,T=x.t+(q?(a-c)/(2*q):0)*HR;if(dk(T)===k0)E.push({T,hi,b})});
   if(A.length<6||!E.length){$('tideSvg').style.display='none';$('tideL').replaceChildren();$('tideN').textContent='مفيش بيانات مد وجزر للنقطة أو اليوم ده.'}
-  else{const V=A.map(x=>x.lvl),mn=Math.min(...V),mx=Math.max(...V),X=T=>350-((T+D.off)/HR-k0*24)/24*340,Y=v=>108-(v-mn)/((mx-mn)||1)*66,P=A.map(x=>`${X(x.t).toFixed(1)} ${Y(x.lvl).toFixed(1)}`);
+  else{const V=A.map(x=>x.lvl),mn=Math.min(...V),mx=Math.max(...V),X=T=>350-((T+D.off)/HR-k0*24)/24*340,Y=v=>100-(v-mn)/((mx-mn)||1)*58,P=A.map(x=>`${X(x.t).toFixed(1)} ${Y(x.lvl).toFixed(1)}`);
    const nowIn=dk(now)===k0;let nv=null;if(nowIn){const i=A.findIndex(x=>x.t>now);if(i>0)nv=A[i-1].lvl+(A[i].lvl-A[i-1].lvl)*(now-A[i-1].t)/HR}
-   $('tideSvg').style.display='';$('tideSvg').innerHTML=`<path d="M${X(A[0].t)} 128L${P.join('L')}L${X(A[A.length-1].t)} 128Z" fill="#2b8fa3" opacity=".55"/><path d="M${P.join('L')}" fill="none" stroke="#8fe3ea" stroke-width="3"/>`+E.map(e=>{const x=Math.max(30,Math.min(330,X(e.T)));return`<circle cx="${X(e.T)}" cy="${Y(e.b)}" r="4" fill="#fff"/><text x="${x}" y="${e.hi?Y(e.b)-12:Y(e.b)+22}">${e.hi?'مد':'جزر'}</text>`}).join('')+(nv==null?'':`<path d="M${X(now)} 20V128" stroke="#ff6a3d" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${X(now)}" cy="${Y(nv)}" r="6" fill="#ff6a3d"/><text x="${Math.max(30,Math.min(330,X(now)))}" y="14" style="fill:#ffb59c">دلوقتي</text>`)+`<text x="336" y="146" style="fill:#a9cbd0">12 ليل</text><text x="180" y="146" style="fill:#a9cbd0">12 ضهر</text><text x="26" y="146" style="fill:#a9cbd0">12 ليل</text>`;
+   $('tideSvg').style.display='';$('tideSvg').innerHTML=`<path d="M${X(A[0].t)} 128L${P.join('L')}L${X(A[A.length-1].t)} 128Z" fill="#2b8fa3" opacity=".55"/><path d="M${P.join('L')}" fill="none" stroke="#8fe3ea" stroke-width="3"/>`+E.map(e=>{const x=Math.max(30,Math.min(330,X(e.T)));return`<circle cx="${X(e.T)}" cy="${Y(e.b)}" r="4" fill="#fff"/><text x="${x}" y="${e.hi?Y(e.b)-12:Y(e.b)+19}">${e.hi?'مد':'جزر'}</text>`}).join('')+(nv==null?'':`<path d="M${X(now)} 20V128" stroke="#ff6a3d" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${X(now)}" cy="${Y(nv)}" r="6" fill="#ff6a3d"/><text x="${Math.max(30,Math.min(330,X(now)))}" y="14" style="fill:#ffb59c">دلوقتي</text>`)+`<text x="336" y="146" style="fill:#a9cbd0">12 ليل</text><text x="180" y="146" style="fill:#a9cbd0">12 ضهر</text><text x="26" y="146" style="fill:#a9cbd0">12 ليل</text>`;
    $('tideL').replaceChildren(...E.map(e=>{const d=el('div');d.append(el('b',(e.hi?'مد ':'جزر ')+tm(e.T)),el('span',e.T<now?'عدّى':e.hi?'المية في أعلاها':'المية في أقلها','soft'));return d}));
    $('tideN').textContent=`مواعيد ${rel(k0)} ${dd(k0,{day:'numeric',month:'long'})}، تقريبية. الفرق بين المد والجزر حوالي ${Math.round((mx-mn)*100)} سم.`}}
- const m=moon(p.now?now:p.a),mk=d=>moon(d*864e5+12*HR-D.off),cur=mk(k0).k;let n=1;while(n<12&&mk(k0+n).k===cur)n++;const nx=mk(k0+n).k,other=cur==='حمل'?'فساد':'حمل';let o=1;while(o<20&&mk(k0+o).k!==other)o++;
+ const m=moon(p.now?now:p.a),mk=d=>({k:hm(d)}),cur=mk(k0).k;let n=1;while(n<12&&mk(k0+n).k===cur)n++;const nx=mk(k0+n).k,other=cur==='حمل'?'فساد':'حمل';let o=1;while(o<20&&mk(k0+o).k!==other)o++;
  const nm={'حمل':'حمل','فساد':'فساد','انتقالي':'بين الحمل والفساد'};
  $('hmNow').textContent=`${rel(k0)}: ${nm[cur]}`;
  $('hmTxt').textContent=`${hij((k0+.5)*864e5-D.off,{day:'numeric',month:'long',year:'numeric'})}، والقمر ${m.nm}. ${cur==='حمل'?'التيار أقوى والمية بتطلع وتنزل أكتر.':cur==='فساد'?'التيار أضعف وحركة المية قليلة.':nx==='حمل'?'حركة المية بتزيد يوم عن يوم.':'حركة المية بتقل يوم عن يوم.'} ال${other} الجاي حوالي ${dd(k0+o,{weekday:'long',day:'numeric',month:'long'})}.`;
+ const TV=D.tr?Object.values(D.tr):[],hs0=$('hmStrip').scrollLeft;$('hmSrc').textContent=D.tr?.[k0]!=null?`المية ${rel(k0)} بتتحرك حوالي ${Math.round(D.tr[k0])} سم بين المد والجزر، وأقوى يوم في الأسبوعين دول ${Math.round(Math.max(...TV))} سم، وأضعف يوم ${Math.round(Math.min(...TV))} سم. الحكم ده من حركة المية المتوقعة، والقمر بيأكده أو بيكمل الأيام البعيدة.`:'اليوم ده محسوب من القمر بس، لأن حركة المية مش متاحة له.';
  $('hmStrip').replaceChildren(...Array.from({length:16},(_,i)=>{const d=k0+i,k=mk(d).k,e=el('div',null,(k==='حمل'?'h':k==='فساد'?'f':'')+(i?'':' t'));e.append(el('span',i===0?rel(d):dd(d,{day:'numeric',month:'numeric'})),el('b',hij((d+.5)*864e5-D.off,{day:'numeric'}).replace(/\D/g,'')||'؟'),el('span',k==='انتقالي'?'بينهم':k));return e}));
+ $('hmStrip').scrollLeft=hs0;
  // النوات
  const Y0=new Date(k0*864e5).getUTCFullYear(),N=[];for(const y of[Y0-1,Y0,Y0+1])NW.forEach(([n,mm,d,l,x])=>N.push({n,l,x,a:Date.UTC(y,mm-1,d)/864e5}));N.sort((a,b)=>a.a-b.a);
  const c=N.find(x=>k0>=x.a&&k0<x.a+x.l),f=N.find(x=>x.a>k0),sp=n=>n===1?'يوم':n===2?'يومين':n<11?n+' أيام':n+' يوم',b=$('nwBtn'),w=el('span');
- w.append(el('b',c?`نوة ${c.n}، موعدها ${rel(k0)}`:`مفيش نوة في جدول ${rel(k0)}`),el('small',c?`يوم ${k0-c.a+1} من ${c.l}. ${c.x}`:`الجاية: نوة ${f.n} بعد ${sp(f.a-k0)}`));b.className=c?'':'';b.replaceChildren(w,el('span',$('nwList').hidden?'الجدول':'اقفل'));b.setAttribute('aria-expanded',!$('nwList').hidden);
+ const td0=dk(now),Wn=k0===td0?warns():[],Z0=all.filter(x=>dk(x.t)===k0),rough=Z0.length&&(Math.max(...Z0.map(gu))>40||Math.max(...Z0.map(x=>x.wave??-1))>1.2);
+ const nT1=rough&&(c||Wn.length)?`أيوه، ${c?'نوة '+c.n:'فيه نوة'} شغالة ${rel(k0)}`:rough?`البحر هايج ${rel(k0)}، من غير نوة في الجدول`:Wn.length?'فيه تحذيرات، بس أرقام مكانك أهدى':c?`موعد نوة ${c.n}، بس البحر هنا هادي`:`مفيش نوة ${rel(k0)}`;
+ w.append(el('b',nT1),el('small',c?`يوم ${k0-c.a+1} من ${c.l}. ${c.x}`:`الجاية: نوة ${f.n} بعد ${sp(f.a-k0)}`));b.className=c?'':'';b.replaceChildren(w,el('span',$('nwList').hidden?'الجدول':'اقفل'));b.setAttribute('aria-expanded',!$('nwList').hidden);
  const Z=all.filter(x=>dk(x.t)===k0),G=Math.max(...Z.map(x=>x.gust??x.wind*1.5)),Wm=Math.max(...Z.map(x=>x.wave??-1)),bad=G>40||Wm>1.2;
- $('nwReal').textContent=Z.length?`${c?'الجدول ده تقليدي، فالمهم التوقعات. ':''}أقصى حاجة متوقعة ${rel(k0)}: هبات ${n0(G)} كم/س${t!=='nile'&&Wm>=0?' وموج '+n1(Wm)+' م':''}، يعني ${bad?'البحر هايج فعلًا.':'مفيش هيجان كبير.'}`:'';
+ $('nwReal').textContent=Z.length?`حكمنا من التوقعات في مكانك${Wn.length?' ومن الأخبار':''}${c?' ومن الجدول التقليدي':''}. أقصى حاجة متوقعة ${rel(k0)}: هبات ${n0(G)} كم/س${t!=='nile'&&Wm>=0?' وموج '+n1(Wm)+' م':''}، يعني ${bad?'البحر هايج فعلًا.':'مفيش هيجان كبير.'}`:'';
+ {const nn=LV&&k0===td0&&med()?LV.news.slice(0,4):[];$('nwNews').replaceChildren(...(nn.length?[el('h3','آخر الأخبار'),...nn.map(x=>{const a=el('a',x.title);a.href=x.url;a.target='_blank';a.rel='noopener';a.append(el('small',`${x.src}، ${ago(x.t*1e3)}`));return a})]:[]))}
  $('nwList').replaceChildren(el('p','مواعيد تقليدية لإسكندرية، وممكن تتقدم أو تتأخر أو ماتجيش. تأثيرها على دمياط وباقي الساحل بيختلف.','soft'),...N.filter(x=>x.a+x.l>k0).slice(0,NW.length).map(x=>{const e=el('div',null,'nw'+(x===c?' on':''));e.append(el('b',x.n),el('b',dd(x.a,{day:'numeric',month:'long'})),el('span',x.x),el('span',sp(x.l)));return e}),el('p','رأس السنة: فيه جداول بتبدأها 31 ديسمبر.','soft'))}
 $('nwBtn').onclick=()=>{$('nwList').hidden=!$('nwList').hidden;render()};
 function tick(){if(D)$('clock').textContent=`${dd(dk(Date.now()),{weekday:'long',day:'numeric',month:'long'})}، الساعة ${(h=>(Math.floor(h)%12||12)+':'+String(Math.floor(h%1*60+1e-6)).padStart(2,'0')+(h<12?' ص':' م'))(H(Date.now()))}`}
@@ -523,10 +574,10 @@ async function use(s){
  demo=false;spot=s;s.seen=Date.now();S.last=s.id;save();prune();sel=0;G=db.get('g'+s.id,null);nw=null;const me=++seq,old=db.get('F'+s.id,null),age=old?Date.now()-old.at:1e12;
  $('picker').hidden=true;$('nearBox').hidden=true;$('chance').textContent='';$('conf').textContent='';$('hn').replaceChildren();$('nextB').hidden=true;$('tq').hidden=true;$('ob').hidden=true;head();mine();scrollTo(0,0);
  showAll=false;if(!G||G.err||G.cs===undefined)geo(s).then(x=>{db.set('g'+s.id,x);return x},()=>({err:1,near:[]})).then(x=>{if(me!==seq)return;G=x;if(s.auto&&x.name){s.n=x.name;s.auto=false;save();mine()}near();render()});else near();
- if(age<HR){D=old;return render()}
+ if(age<HR&&old.tr!==undefined){D=old;render();return pulse()}
  if(age<864e5){D=old;D.upd=1;render()}else{D=null;$('app').hidden=true;$('whenl').textContent='';$('big').className='';$('big').textContent='ثواني…';$('why').textContent='بجيب حالة البحر في مكانك.'}
  try{const d=await forecast(s);if(me!==seq)return;D=d;db.set('F'+s.id,d)}catch{if(me!==seq)return;if(old&&age<4*864e5){D=old;delete D.upd;D.old=true}else return fail()}
- render()}
+ render();pulse()}
 function near(){const N=G?.near||[];$('nearBox').hidden=!N.length;$('near').replaceChildren(...N.map(x=>{const b=el('button',x.n);b.append(el('small',' '+(x.d<1?Math.round(x.d*1000)+' م':x.d.toFixed(1)+' كم'),'soft'));b.onclick=()=>add(x.n,x.lat,x.lon);return b}))}
 function fail(){const inside=location.protocol!=='https:'||self!==top;$('big').textContent='مفيش أرقام';$('why').textContent=inside?'الملف مفتوح من جوه الشات أو من الموبايل، فمقفول عنه النت. لازم يترفع ويتفتح من لينك.':navigator.onLine===false?'الموبايل مش متوصل بالنت. شغّله ودوس على المكان تاني.':'النت شغال بس مواقع الأرصاد ماردتش. جرب تاني بعد دقيقة.';$('picker').hidden=false;$('demoBox').hidden=false}
 $('where').onclick=()=>{const p=$('picker');p.hidden=!p.hidden;ask(0);if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -543,6 +594,7 @@ $('addb').onclick=()=>{const v=$('nb').value.trim();if(!v)return;if(!BAIT.some(b
 /* ---------- سجل التجارب ---------- */
 let LG=db.get('log',[]).map(x=>x.rate?x:{...x,rate:x.sea===1?5:2}),nw=null,lm='';
 const XF=['مياس','كحلة','ميرا','غزيلة','مرجان','بربوني','دراك','حنش','سبيط','كابوريا','قراض (سام)'],XN=['بياض','قشر بياض','مبروك'],TK=['حداف','فلة','غماز','جر أو سبيننج'];
+const QW=['صافي','مغيم','بتمطر','رعد'],QD=['أهدى من كده','زي كده تقريبًا','أقوى من كده'],QV=['أوطى من كده','زي كده تقريبًا','أعلى من كده'],QU=['اختار لي الوقت','اختار لي المكان','الطُعم','نوع السمك','حذرني من البحر','مااستفدتش'];
 const Q={cond:['هادي','متوسط','هايج'],got:['مفيش','قليل','كويس','كتير'],mud:['صافية','عكارة خفيفة','عكرة']};
 const dg=v=>v.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),mt=d=>d>=1000?'أكتر من كيلو':'حوالي '+Math.round(d/10)*10+' متر';
 const pos=()=>new Promise((y,n)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(y,n,{enableHighAccuracy:true,timeout:20000,maximumAge:0}):n({code:0}));
@@ -554,27 +606,37 @@ async function begin(b){
  if(q&&q.w>300){b.disabled=false;return say1(`انت بعيد عن المية${q.w<1e8?' '+mt(q.w):''}. التسجيل بيفتح وانت واقف في مكان الصيد.`)}
  let d=D;if(!spot||dist(at.lat,at.lon,spot.lat,spot.lon)>1.5||D.old){try{d=await forecast(at)}catch{d=dist(at.lat,at.lon,spot.lat,spot.lon)>1.5?null:D}}
  const near1=dist(at.lat,at.lon,spot.lat,spot.lon)<1.5,k=q?.type||(near1?T():null);
- nw={...at,t:Date.now(),ok:!!q,k,n:near1?spot.n:q?.name||'مكان جديد',d,cond:null,mud:null,got:null,rate:null,fish:[],bait:S.baits.filter(x=>x),fx:'',bx:'',tack:[],note:'',me:S.me?.n||'',tel:S.me?.t||''};lm='';form()}
-function snap(){const d=nw.d,r=d?.r.reduce((b,x)=>!b||Math.abs(x.t-nw.t)<Math.abs(b.t-nw.t)?x:b,null);if(!r||Math.abs(r.t-nw.t)>HR*1.5)return{v:null};return{v:nw.k?lev(r,nw.k):-1,wave:nw.k==='nile'?null:r.wave??null,wind:r.wind,gust:r.gust??null,dir:r.dir??null,air:r.air??null,moon:moon(nw.t).k}}
+ nw={...at,t:Date.now(),ok:!!q,k,n:near1?spot.n:q?.name||'مكان جديد',d,st:0,w:null,dw:null,dv:null,use:[],cond:null,mud:null,got:null,rate:null,fish:[],bait:S.baits.filter(x=>x),fx:'',bx:'',tack:[],note:'',me:S.me?.n||'',tel:S.me?.t||''};lm='';form()}
+function snap(){const d=nw.d,r=d?.r.reduce((b,x)=>!b||Math.abs(x.t-nw.t)<Math.abs(b.t-nw.t)?x:b,null);if(!r||Math.abs(r.t-nw.t)>HR*1.5)return{v:null};let v=nw.k?lev(r,nw.k):-1;if(v>1&&nw.d===D&&spot){const P0=periods()[0];if(P0?.now&&(P0.wn||P0.ob==='rain'))v=1}return{v,wave:nw.k==='nile'?null:r.wave??null,wind:r.wind,gust:r.gust??null,dir:r.dir??null,air:r.air??null,moon:moon(nw.t).k}}
 function form(){
  const F=$('logForm');if(demo){F.replaceChildren(el('p','التسجيل بيشتغل لما تختار مكان حقيقي.'));return}
- if(!nw){const b=el('button','ابدأ التسجيل','main wide'),m=el('p',lm,'soft');m.id='lm';m.setAttribute('role','status');b.onclick=()=>begin(b);F.replaceChildren(el('p','سجّل وانت واقف في مكان الصيد. الأب هيتأكد من مكانك بالـGPS، ويكتب التاريخ والوقت والتوقعات لوحده.'),b,m);return}
- const out=[],p=snap(),grp=(h,L,on,cb,c='row')=>{const w=el('div',null,c);w.append(...L.map(([v,n])=>{const b=el('button',n,on(v)?'on':'');b.setAttribute('aria-pressed',on(v));b.onclick=()=>{cb(v);form()};return b}));out.push(el('h3',h),w)},one=k=>[v=>nw[k]===v,v=>nw[k]=v],many=k=>[v=>nw[k].includes(v),v=>nw[k]=nw[k].includes(v)?nw[k].filter(x=>x!==v):[...nw[k],v]];
- const inp=(k,h,o)=>{const i=el('input');Object.assign(i,o);i.value=nw[k];i.setAttribute('aria-label',h);i.oninput=()=>nw[k]=i.value;out.push(el('h3',h),i)};
- out.push(el('p',`${new Date(nw.t).toLocaleString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}، ${nw.n}.`),el('p',(nw.ok?'اتأكدنا إنك جنب المية. ':'ماقدرناش نتأكد من المكان، فهتتسجل "غير مؤكدة". ')+(p.v==null?'مفيش توقع نقارن بيه.':`الأب بيقول دلوقتي: ${p.v<0?'مش مؤكد':VS[p.v]}${p.wave!=null?'، موج '+n1(p.wave)+' م':''}، ريح ${n0(p.wind)} كم/س.`),'soft'));
- inp('me','اسمك',{maxLength:40,autocomplete:'name'});inp('tel','رقم تليفونك (اختياري)',{maxLength:16,type:'tel',autocomplete:'tel',dir:'ltr'});
- grp('واقف على إيه؟',Object.entries(TY),...one('k'));
- grp('البحر عامل إيه؟',Q.cond.map((n,i)=>[i,n]),...one('cond'));grp('المية',Q.mud.map((n,i)=>[i,n]),...one('mud'));grp('الصيد',Q.got.map((n,i)=>[i,n]),...one('got'));
- const mo=new Date(nw.t).getMonth()+1;if(nw.got>0)grp('السمك اللي طلع معاك',[...FISH.filter(f=>!nw.k||f.p.includes(nw.k)).sort((a,b)=>b.m.includes(mo)-a.m.includes(mo)).map(f=>[f.n,f.n]),...(nw.k==='nile'?XN:XF).map(x=>[x,x])],...many('fish')),nw.fish.includes('قراض (سام)')&&out.push(el('p','القراض سام وبيموّت. ماتاكلوش وماتديهوش لحد.','l0')),inp('fx','سمك تاني؟ اكتب نوعه',{maxLength:80,placeholder:'لو أكتر من نوع، حط بينهم فاصلة'});
- grp('رميت إيه؟',TK.map(x=>[x,x]),...many('tack'));
- grp('الطُعم اللي جربته',[...BAIT.filter(b=>!nw.k||b[1].includes(nw.k)).map(b=>b[0]),...S.custom].map(b=>[b,b]),...many('bait'));inp('bx','طُعم تاني؟ اكتب نوعه',{maxLength:80,placeholder:'لو أكتر من نوع، حط بينهم فاصلة'});
- grp('توقع الأب كان قريب من الحقيقة قد إيه؟',[1,2,3,4,5].map(x=>[x,String(x)]),...one('rate'),'stars');out.push(el('p','1 يعني بعيد خالص، و5 يعني زي الحقيقة.','soft'));
- inp('note','ملاحظة',{maxLength:200});
- const b=el('button','احفظ التجربة','main wide'),c=el('button','الغي','wide'),m=el('p',null,'soft');m.setAttribute('role','status');c.onclick=()=>{nw=null;form()};
- b.onclick=()=>{try{navigator.storage?.persist?.()}catch{}const tel=dg(nw.tel).replace(/[\s-]/g,'');if(!nw.me.trim())return m.textContent='اكتب اسمك.';if(tel&&!/^\+?\d{8,15}$/.test(tel))return m.textContent='رقم التليفون مش مظبوط.';if(nw.cond==null||nw.got==null||!nw.rate)return m.textContent='اختار البحر عامل إيه، والصيد، والدرجة من 5.';
-  const spl=x=>x.split(/[،,]/).map(y=>y.trim()).filter(Boolean).slice(0,8),uq=a=>[...new Set(a)],nb=uq([...nw.bait,...spl(nw.bx)]);spl(nw.bx).forEach(x=>{if(!BAIT.some(b=>b[0]===x)&&!S.custom.includes(x)&&S.custom.length<20)S.custom.push(x)});S.me={n:nw.me.trim(),t:tel};save();LG.unshift({id:Date.now(),n:nw.n,lat:nw.lat,lon:nw.lon,k:nw.k,t:nw.t,ok:nw.ok,...snap(),cond:nw.cond,mud:nw.mud,got:nw.got,rate:nw.rate,fish:nw.got>0?uq([...nw.fish,...spl(nw.fx)]):[],bait:nb,tack:nw.tack,mp:nw.d?mudOf(nw.d.r,nw.t,nw.k)?.v??null:null,live:nw.bait.some(isS)?S.alive:null,note:nw.note.trim(),me:S.me.n,tel});db.set('log',LG);
-  lm=db.get('log',[]).length===LG.length?'اتسجلت. هتلاقيها في تجاربي.':'المتصفح رفض يحفظ التجربة. اتأكد إنك مش فاتح في وضع التصفح الخفي.';nw=null;form();logs()};
- out.push(b,c,m);F.replaceChildren(...out)}
+ if(!nw){const b=el('button','ابدأ التسجيل','main wide'),m=el('p',lm,'soft');m.id='lm';m.setAttribute('role','status');b.onclick=()=>begin(b);F.replaceChildren(el('p','كام سؤال سريع، دوسة لكل سؤال. ابدأ وانت واقف في مكان الصيد، والأب هيتأكد من مكانك ويكتب الوقت لوحده.'),b,m);return}
+ const p=snap(),mo=new Date(nw.t).getMonth()+1,opt=(L,k)=>L.map((n,i)=>[k?n:i,n]);
+ const q=[
+  {h:'الجو عندك إيه؟',k:'w',o:opt(QW)},
+  p.wind!=null&&{h:`الأب قال الريح ${n0(p.wind)} كم/س. على الطبيعة؟`,k:'dw',o:opt(QD)},
+  p.wave!=null&&{h:`الأب قال الموج ${n1(p.wave)} متر. على الطبيعة؟`,k:'dv',o:opt(QV)},
+  {h:'لون المية؟',k:'mud',o:opt(Q.mud)},
+  {h:'واقف على إيه؟',k:'k',o:Object.entries(TY)},
+  {h:'اصطدت إيه النهاردة؟',k:'got',o:opt(Q.got)},
+  nw.got>0&&{h:'طلعلك أنهي سمك؟',k:'fish',m:1,o:opt([...FISH.filter(f=>!nw.k||f.p.includes(nw.k)).sort((a,b)=>b.m.includes(mo)-a.m.includes(mo)).map(f=>f.n),...(nw.k==='nile'?XN:XF)],1),i:['fx','نوع تاني؟ اكتبه']},
+  {h:'رميت إيه؟',k:'tack',m:1,o:opt(TK,1)},
+  {h:'جربت أنهي طُعم؟',k:'bait',m:1,o:opt([...BAIT.filter(b=>!nw.k||b[1].includes(nw.k)).map(b=>b[0]),...S.custom],1),i:['bx','طُعم تاني؟ اكتبه']},
+  {h:'الأب فادك في إيه؟',k:'use',m:1,o:opt(QU,1)},
+  {h:'توقعات الأب كانت قريبة من الحقيقة؟',k:'rate',c:'stars',o:[1,2,3,4,5].map(x=>[x,String(x)]),n:'1 يعني بعيد خالص، و5 يعني زي الحقيقة.'},
+  {h:'آخر خطوة',last:1}].filter(Boolean);
+ nw.st=Math.max(0,Math.min(nw.st,q.length-1));const a=q[nw.st],go=d=>{nw.st+=d;form();$('n5').scrollIntoView({block:'start'})},out=[],pg=el('div',null,'pg'),fil=el('i');fil.style.width=(nw.st+1)/q.length*100+'%';pg.append(fil);
+ out.push(el('p',`سؤال ${nw.st+1} من ${q.length}`,'soft'),pg);if(!nw.st)out.push(el('p',`${new Date(nw.t).toLocaleString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})}، ${nw.n}. ${nw.ok?'اتأكدنا إنك جنب المية.':'ماقدرناش نتأكد من المكان، فهتتسجل "غير مؤكدة".'}`,'soft'));
+ out.push(el('h3',a.h,'qh'));const inp=(k,h1,o)=>{const i=el('input');Object.assign(i,o);i.value=nw[k];i.setAttribute('aria-label',h1);i.oninput=()=>nw[k]=i.value;return i};
+ if(a.o){const w=el('div',null,a.c||'qo');w.append(...a.o.map(([v,n])=>{const on=a.m?nw[a.k].includes(v):nw[a.k]===v,b=el('button',n,on?'on':'');b.setAttribute('aria-pressed',on);b.onclick=()=>{if(a.m){nw[a.k]=on?nw[a.k].filter(x=>x!==v):[...nw[a.k],v];form()}else{nw[a.k]=v;go(1)}};return b}));out.push(w);if(a.n)out.push(el('p',a.n,'soft'));if(a.k==='fish'&&nw.fish.includes('قراض (سام)'))out.push(el('p','القراض سام وبيموّت. ماتاكلوش وماتديهوش لحد.','l0'));if(a.i)out.push(inp(a.i[0],a.i[1],{maxLength:80,placeholder:a.i[1]}))}
+ else{out.push(el('label','اسمك','lab'),inp('me','اسمك',{maxLength:40,autocomplete:'name'}),el('label','رقم تليفونك (اختياري)','lab'),inp('tel','رقم تليفونك',{maxLength:16,type:'tel',autocomplete:'tel',dir:'ltr'}),el('p','بيفضل على موبايلك، ومابيتبعتش غير لو دوست "ابعتها".','soft'),el('label','ملاحظة لو حابب','lab'),inp('note','ملاحظة',{maxLength:200}))}
+ const m=el('p',null,'soft');m.setAttribute('role','status');
+ const fin=()=>{try{navigator.storage?.persist?.()}catch{}const tel=dg(nw.tel).replace(/[\s-]/g,'');if(!nw.me.trim())return m.textContent='اكتب اسمك.';if(tel&&!/^\+?\d{8,15}$/.test(tel))return m.textContent='رقم التليفون مش مظبوط.';
+  const mis=q.findIndex(x=>['got','rate'].includes(x.k)&&nw[x.k]==null);if(mis>=0){nw.st=mis;return form()}
+  const spl=x=>x.split(/[،,]/).map(y=>y.trim()).filter(Boolean).slice(0,8),uq=x=>[...new Set(x)],nb=uq([...nw.bait,...spl(nw.bx)]);spl(nw.bx).forEach(x=>{if(!BAIT.some(b=>b[0]===x)&&!S.custom.includes(x)&&S.custom.length<20)S.custom.push(x)});S.me={n:nw.me.trim(),t:tel};save();
+  const st=station();LG.unshift({id:Date.now(),n:nw.n,lat:nw.lat,lon:nw.lon,k:nw.k,t:nw.t,ok:nw.ok,...snap(),w:nw.w,dw:nw.dw,dv:nw.dv,use:nw.use,ms:st?{id:st.id,wind:st.wind,km:Math.round(st.km)}:null,cond:null,mud:nw.mud,got:nw.got,rate:nw.rate,fish:nw.got>0?uq([...nw.fish,...spl(nw.fx)]):[],bait:nb,tack:nw.tack,mp:nw.d?mudOf(nw.d.r,nw.t,nw.k)?.v??null:null,live:nw.bait.some(isS)?S.alive:null,note:nw.note.trim(),me:S.me.n,tel});db.set('log',LG);
+  lm=db.get('log',[]).length===LG.length?'اتسجلت، شكرًا ليك. هتلاقيها في تجاربي.':'المتصفح رفض يحفظ التجربة. اتأكد إنك مش فاتح في وضع التصفح الخفي.';nw=null;form();render()};
+ const nav=el('div',null,'qn'),bk=el('button',nw.st?'اللي قبله':'الغي'),nxt=el('button',a.last?'احفظ التجربة':a.m||nw[a.k]!=null?'التالي':'عدّي السؤال',a.last||a.m||nw[a.k]!=null?'main':'');bk.onclick=()=>{if(nw.st)go(-1);else{nw=null;form()}};nxt.onclick=()=>a.last?fin():go(1);nav.append(bk,nxt);out.push(nav,m);F.replaceChildren(...out)}
 const here=()=>spot&&!demo?LG.filter(x=>dist(x.lat,x.lon,spot.lat,spot.lon)<1.5):[];
 const tops=(L,k)=>{const c={};L.forEach(x=>x[k].forEach(y=>c[y]=(c[y]||0)+1));return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0])};
 const nT=n=>n===1?'تجربة واحدة':n===2?'تجربتين':n<11?n+' تجارب':n+' تجربة';
@@ -582,11 +644,12 @@ function logs(){
  $('logBox').hidden=!LG.length||demo;const C=LG.filter(x=>x.v!=null&&x.v>=0),h=here(),good=h.filter(x=>x.got>=2),L=[];
  $('sum').textContent=C.length?`دقة الأب عندك: ${(C.reduce((a,x)=>a+x.rate,0)/C.length).toFixed(1)} من 5، على ${nT(C.length)}.`:'';
  if(h.length){L.push(`عندك ${nT(h.length)} في المكان ده، والصيد كان كويس في ${good.length}.`);const b=tops(good,'bait'),f=tops(good,'fish');if(b.length)L.push('أكتر طُعم اشتغل هنا: '+b.join(' و')+'.');if(f.length)L.push('أكتر سمك طلع هنا: '+f.join(' و')+'.')}
+ for(const[k,hi1,lo1]of[['dv','الموج طلع أعلى من التوقع','الموج طلع أوطى من التوقع'],['dw','الريح طلعت أقوى من التوقع','الريح طلعت أهدى من التوقع']]){const A=h.filter(x=>x[k]!=null),u=A.filter(x=>x[k]===2).length,o=A.filter(x=>x[k]===0).length;if(A.length>=3&&u/A.length>=.5)L.push(`${hi1} هنا في ${u} من ${A.length}، فزوّد احتياطك.`);else if(A.length>=3&&o/A.length>=.5)L.push(`${lo1} هنا في ${o} من ${A.length}.`)}
  if(LG.length<5)L.push('لسه بدري على الحكم. كل ما تسجل أكتر المقارنة تبقى أصدق.');
  $('learn').replaceChildren(...L.map(x=>el('li',x)));
  $('logs').replaceChildren(...LG.slice(0,60).map(x=>{const d=el('div',null,'lg'),r=el('div',null,'row'),q=el('button',null,'ico'),sh=el('button','ابعتها'),g=el('div',null,'vs'),a=el('div'),b=el('div'),when=new Date(x.t).toLocaleString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});
   r.append(el('h3',x.n+(x.k?'، '+TY[x.k]:'')),sh,q);q.append(icon('x'));q.setAttribute('aria-label','امسح التجربة');q.onclick=()=>{if(q.dataset.s){LG=LG.filter(z=>z!==x);db.set('log',LG);logs()}else{q.dataset.s=1;q.className='l0';q.textContent='أمسحها؟'}};
-  const ap=x.v==null||x.v<0?'مفيش توقع':VS[x.v],an=[x.wave!=null?'موج '+n1(x.wave)+' م':'',x.wind!=null?'ريح '+n0(x.wind)+' كم/س':'',x.dir!=null?WN[((Math.round(x.dir/45)%8)+8)%8]:''].filter(Boolean).join('، '),me=[x.cond!=null?'البحر '+Q.cond[x.cond]:'','الصيد '+Q.got[x.got],x.mud!=null?'المية '+Q.mud[x.mud]:''].filter(Boolean).join('، '),z=[x.fish.length?'السمك: '+x.fish.join('، ')+'.':'',x.tack?.length?'رمى: '+x.tack.join('، ')+'.':'',x.bait.length?'الطُعم: '+x.bait.join('، ')+(x.live==null?'':x.live?' (حي)':' (ميت)')+'.':'',x.note||''].filter(Boolean).join(' ');
+  const ap=x.v==null||x.v<0?'مفيش توقع':VS[x.v],an=[x.wave!=null?'موج '+n1(x.wave)+' م':'',x.wind!=null?'ريح '+n0(x.wind)+' كم/س':'',x.dir!=null?WN[((Math.round(x.dir/45)%8)+8)%8]:''].filter(Boolean).join('، '),me=[x.w!=null?'الجو '+QW[x.w]:'',x.dw!=null?['الريح أهدى','الريح زي ما قال','الريح أقوى'][x.dw]:'',x.dv!=null?['الموج أوطى','الموج زي ما قال','الموج أعلى'][x.dv]:'',x.cond!=null?'البحر '+Q.cond[x.cond]:'','الصيد '+Q.got[x.got],x.mud!=null?'المية '+Q.mud[x.mud]:''].filter(Boolean).join('، '),z=[x.fish.length?'السمك: '+x.fish.join('، ')+'.':'',x.tack?.length?'رمى: '+x.tack.join('، ')+'.':'',x.bait.length?'الطُعم: '+x.bait.join('، ')+(x.live==null?'':x.live?' (حي)':' (ميت)')+'.':'',x.note||''].filter(Boolean).join(' ');
   a.append(el('span','الأب قال'),el('b',ap,LC(x.v)),el('span',an));b.append(el('span','انت شفت'),el('b',x.rate+' من 5',x.rate>=4?'l2':x.rate===3?'l1':'l0'),el('span',me));g.append(a,b);
   d.append(r,el('p',when+(x.me?'، '+x.me:'')+(x.ok===false?'، مكان غير مؤكد':''),'soft'),g);if(z)d.append(el('p',z));
   sh.onclick=async()=>{const t=['تجربة صيد من دليل الصياد',x.n+(x.k?'، '+TY[x.k]:''),when,'الأب قال: '+ap+(an?'، '+an:''),'الحقيقة: '+me,'درجة الأب: '+x.rate+' من 5',z,x.me?'الاسم: '+x.me+(x.tel?'، '+x.tel:''):'',`المكان: ${x.lat}, ${x.lon}`].filter(Boolean).join('\n');try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);sh.textContent='اتنسخت'}}catch{}};return d}))}
@@ -595,7 +658,10 @@ $('rst').onclick=()=>{$('rstBox').hidden=!$('rstBox').hidden};$('rs0').onclick=(
 $('rs1').onclick=()=>{S={spots:S.spots.filter(x=>x.fav),baits:[],custom:[],last:null,alive:false};db.set('dalil',S);try{Object.keys(localStorage).filter(k=>/^[fFg]\d+$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()};
 $('rs2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ المفضلة والتجارب هتتمسح';return}try{['dalil','log','ph','obs'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>/^[fFg]\d+$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()};
 logs();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&spot&&!demo&&D&&Date.now()-D.at>HR&&!nw)use(spot)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});addEventListener('online',()=>pulse(true));setInterval(()=>pulse(),1e4);
+$('rf').onclick=()=>pulse(true);
+$('nav').onclick=e=>{const n=e.target.dataset.n;if(n)$(n).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+{const Z=[1,1.15,1.3],set=()=>{document.body.style.zoom=Z[S.zm||0]};$('zoom').onclick=()=>{S.zm=((S.zm||0)+1)%3;db.set('dalil',S);set()};set()}
 $('demoBox').hidden=location.protocol==='https:'&&self===top;sky('night',moon(Date.now()),.5);mine();function ask(y){$('same').hidden=!y;$('newBox').hidden=!!y}
 {const l=S.spots.find(s=>s.id===S.last);if(l){ask(1);$('big').textContent='نفس المكان؟';$('why').textContent=`آخر مرة كنت في ${l.n}.`;$('sameY').textContent='أيوه، '+l.n;$('sameY').onclick=()=>{ask(0);use(l)};$('sameN').onclick=()=>{ask(0);$('big').textContent='هتصطاد فين؟';$('why').textContent='حدد مكانك الجديد، أو اختار من أماكنك.'}}}
 if('serviceWorker'in navigator&&location.protocol==='https:'&&self===top)navigator.serviceWorker.register('sw.js').catch(()=>{});
