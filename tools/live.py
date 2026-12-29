@@ -78,10 +78,10 @@ def news():
 
 
 def fish():
-    """أخبار الصيد كرياضة وهواية في آخر شهر"""
+    """أخبار الصيد كرياضة وهواية في آخر 3 شهور"""
     out, seen = [], set()
     for q in ("الاتحاد المصري لرياضة صيد الأسماك", "بطولة صيد الأسماك مصر", "هواة صيد السمك مصر"):
-        u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:30d", "hl": "ar", "gl": "EG", "ceid": "EG:ar"})
+        u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:90d", "hl": "ar", "gl": "EG", "ceid": "EG:ar"})
         for it in ET.fromstring(get(u)).iter("item"):
             title, link, src = it.findtext("title") or "", it.findtext("link") or "", it.findtext("source") or ""
             t = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
