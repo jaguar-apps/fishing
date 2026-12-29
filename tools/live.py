@@ -77,8 +77,25 @@ def news():
     return keep[:36]
 
 
-data = {"at": int(now), "metar": [], "news": [], "err": []}
-for name, fn in (("metar", metar), ("news", news)):
+def fish():
+    """أخبار الصيد كرياضة وهواية في آخر شهر"""
+    out, seen = [], set()
+    for q in ("الاتحاد المصري لرياضة صيد الأسماك", "بطولة صيد الأسماك مصر", "هواة صيد السمك مصر"):
+        u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": q + " when:30d", "hl": "ar", "gl": "EG", "ceid": "EG:ar"})
+        for it in ET.fromstring(get(u)).iter("item"):
+            title, link, src = it.findtext("title") or "", it.findtext("link") or "", it.findtext("source") or ""
+            t = parsedate_to_datetime(it.findtext("pubDate") or "").timestamp()
+            if src and title.endswith(" - " + src):
+                title = title[: -len(src) - 3]
+            if not re.search("بطولة.*صيد|صيد.*بطولة|رياضة صيد|هواة (ال)?صيد|الصيد الرياضي|صيادين هواة", title) or title[:45] in seen or not link.startswith("https://") or t > now + 3600:
+                continue
+            seen.add(title[:45])
+            out.append({"t": int(t), "title": title[:160], "src": src[:40], "url": link})
+    return sorted(out, key=lambda x: -x["t"])[:10]
+
+
+data = {"at": int(now), "metar": [], "news": [], "fish": [], "err": []}
+for name, fn in (("metar", metar), ("news", news), ("fish", fish)):
     try:
         data[name] = fn()
     except Exception as e:
