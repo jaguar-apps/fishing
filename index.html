@@ -80,6 +80,12 @@ body.app #picker:not([hidden]){position:fixed;inset-inline:0;bottom:0;z-index:30
 <symbol id="clk" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.500 2"/></symbol>
 <symbol id="lay" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/></symbol>
 <symbol id="strm" viewBox="0 0 24 24"><path d="M7 14a4.500 4.500 0 0 1 .5-9 6 6 0 0 1 11 2.500A3.300 3.300 0 0 1 18 14M13 11l-3 5h4l-3 5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.500 2h-15zM10 21h4"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14"/></symbol>
+<symbol id="shr" viewBox="0 0 24 24"><path d="M12 15V4M8 7.500 12 3.500l4 4M6 11H5v9h14v-9h-1"/></symbol>
+<symbol id="usr" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 20.500c1-4.500 4-6 8-6s7 1.500 8 6"/></symbol>
+<symbol id="inf" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01"/></symbol>
+<symbol id="lck" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 1 1 7 0v3"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol></defs></svg>
 
 <style>
@@ -126,6 +132,8 @@ h2,h3,#newsBox{scroll-margin-top:190px}h2>svg.i{vertical-align:-4px;margin-inlin
 </div></div>
 <header id="hero" data-p="night">
  <div class="in">
+  <div id="insBar" hidden><span>ثبّت دليل الصياد على جهازك، ويفتح زي أي تطبيق.</span><button id="insGo" class="main"><svg class="i"><use href="#dl"/></svg>ثبّت</button><button class="ico" id="insNo" aria-label="اقفل"><svg class="i"><use href="#x"/></svg></button></div>
+  <div id="chg" role="status" hidden></div>
   <p id="ilm">دي توقعات أرصاد، والعلم عند الله. وما التوفيق إلا بالله.</p>
   <p id="whenl"></p>
   <div id="big" aria-live="polite">هتصطاد فين؟</div>
@@ -312,9 +320,12 @@ body.app main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 
 </section>
 <section class="view" id="v-more" aria-label="المزيد" hidden>
- <h2>ثبّت الأب على موبايلك</h2>
+ <h2 id="hIn">ثبّت الأب على جهازك</h2>
  <p id="insT"></p>
  <p><button id="ins" class="main wide" hidden>ثبّت الأب</button></p>
+ <h2 id="hBe">التنبيهات</h2>
+ <p id="ntT"></p>
+ <p><button id="ntB" class="wide"></button></p>
  <h2>حجم الكلام</h2>
  <div class="row" id="zoom"><button data-z="0">عادي</button><button data-z="1">كبير</button><button data-z="2">أكبر</button></div>
  <h2>بياناتي</h2>
@@ -323,8 +334,25 @@ body.app main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  <div class="row"><button id="rst">امسح بياناتي وابدأ من الأول</button></div>
  <div id="rstBox" hidden><p>تمسح إيه؟ اللي هيتمسح مابيرجعش.</p><div class="row"><button id="rs1">امسح، وسيب المفضلة وتجاربي</button><button id="rs2" class="l0">امسح كل حاجة</button><button id="rs0">الغي</button></div></div>
  </div>
+ <h2>الدليل</h2>
+ <details class="ac" id="pgAb"><summary><svg class="i"><use href="#inf"/></svg>عن دليل الصياد</summary><div><p>دليل عربي مجاني للصيادين على سواحل مصر والنيل. تختار مكانك، ويقولك البحر عامل إيه، وتنزل ولا لأ، وإيه السمك والطُعم المناسب.</p>
+ <p>بنجمع التوقعات من كذا مصدر عالمي ونقارنها ببعض، وبنقول لك لما نكون مش متأكدين.</p>
+ <p><b>فكرة وتطوير:</b> خالد، Jaguar Apps.</p>
+ <p><b>عيد ميلاد الدليل:</b> 21 ديسمبر.</p>
+ <p class="soft">© 2026 Jaguar Apps. كل الحقوق محفوظة. بيانات الطقس والخرايط والصور ملك أصحابها، ومكتوبة في المراجع تحت.</p></div></details>
+<details class="ac" id="pgRv"><summary><svg class="i"><use href="#star"/></svg>قول رأيك</summary><div><div id="rvF"></div></div></details>
+<details class="ac" id="pgRg"><summary><svg class="i"><use href="#usr"/></svg>سجّل معانا <i>تحت الإنشاء</i></summary><div><p>قريب هتقدر تعمل حساب باسمك، وتلاقي أماكنك وتجاربك على أي جهاز، وتشارك باقي الصيادين.</p><p class="soft">لسه بنبنيها. مش محتاج حساب عشان تستعمل الأب دلوقتي، وكله مجاني.</p></div></details>
+<details class="ac" id="pgSh"><summary><svg class="i"><use href="#shr"/></svg>ابعت الأب لصاحبك</summary><div><p>ابعت اللينك لأي صياد تعرفه.</p><p><button id="shB" class="main wide">ابعت اللينك</button></p></div></details>
+<details class="ac" id="pgQ"><summary><svg class="i"><use href="#unk"/></svg>أسئلة بتتكرر</summary><div><p><b>يعني إيه «انزل» و«خد بالك» و«بلاش»؟</b><br>«انزل»: الموج والريح في الحدود الهادية لمكانك. «خد بالك»: فيه حاجة محتاجة حذر، ومكتوبة تحت الكلمة. «بلاش»: فيه خطر، ماتنزلش.</p>
+ <p><b>السهم الأصفر معناه إيه؟</b><br>بيشاور على الناحية اللي الريح أو الموج رايحين لها، والكلام جنبه بيقول جايين منين.</p>
+ <p><b>بيشتغل من غير نت؟</b><br>بيفتح، ويوريك آخر أرقام اتحفظت، ومكتوب عليها وقتها.</p>
+ <p><b>الأرقام طلعت غلط عندي؟</b><br>سجّلها من شاشة «تجربتي». الشط ممكن يختلف عن التوقع.</p></div></details>
+<details class="ac" id="pgPr"><summary><svg class="i"><use href="#lck"/></svg>الخصوصية والأمان</summary><div><p><b>على جهازك بس:</b> أماكنك، والمفضلة، وتجاربك، واسمك ورقمك. مابيوصلوش لنا إلا لو انت بعتهم.</p>
+ <p><b>بيخرج من جهازك:</b> إحداثيات المكان اللي اخترته، بتروح لمواقع الأرصاد والخرايط عشان ترد بالتوقع. ومفيش إعلانات ولا تتبع دلوقتي.</p>
+ <p><b>سلامتك:</b> الأب بيساعدك تقرر، ومابيضمنش البحر. لو عينك شايفة خطر أو الجهات الرسمية حذرت، ماتنزلش حتى لو الأب قال «انزل». الإسعاف 123.</p></div></details>
+<details class="ac" id="pgNw"><summary><svg class="i"><use href="#rfi"/></svg>الجديد في النسخة دي</summary><div><ul class="li"><li>بيفتح على اللابتوب والتابلت بشكل مناسب، والموبايل زي ما هو.</li><li>زرار تثبيت على الجهاز.</li><li>تنبيه لما الحكم يتغير أو ينزل تحذير يخص منطقتك.</li><li>اتجاه الموج والريح والتاريخ ووقت التحديث ظاهرين من أول شاشة.</li><li>أخبار حسب منطقتك.</li></ul></div></details>
  <div id="foot" class="soft">
-  <p><b>دليل الصياد، نسخة 3.1</b> (29 ديسمبر 2026)</p>
+  <p><b>دليل الصياد، نسخة 3.2</b> (29 ديسمبر 2026)</p>
   <p id="src"></p>
   <h2>المراجع</h2>
   <p>التوقعات دي مجهود بشر ونماذج أرصاد، مش حقيقة مؤكدة. الغيب لا يعلمه إلا الله، والرزق والتوفيق بالله سبحانه وتعالى. تحذيرات الأرصاد والموانئ الرسمية أهم من الأب.</p>
@@ -348,6 +376,22 @@ body.app main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </section>
 </div>
 </main>
+<style>
+#insBar,#chg{display:flex;gap:8px;align-items:center;border-radius:14px;padding:8px 10px;margin-top:10px;background:#00000048;border:1px solid #ffffff40;font-size:15px;line-height:1.45}#insBar span{flex:1}#insBar .main{padding:6px 14px;display:flex;gap:6px;align-items:center;flex:none}
+#chg{align-items:flex-start;background:var(--v1);color:#2b1d00;border-color:var(--v1)}#chg div{flex:1}#chg b,#chg p{display:block;margin:0}#chg button{flex:none;background:#2b1d00;color:#fff;border:0}
+.ac{border-bottom:1px solid var(--line)}.ac summary{display:flex;gap:12px;align-items:center;min-height:56px;cursor:pointer;font-weight:600;font-size:18px;list-style:none}.ac summary::-webkit-details-marker{display:none}.ac summary::after{content:"‹";margin-inline-start:auto;font-size:24px;color:var(--soft);transition:transform .15s}.ac[open] summary::after{transform:rotate(-90deg)}.ac summary svg{color:#8fe3ea;flex:none}.ac>div{padding:0 0 16px}.ac i{font-style:normal;font-size:14px;color:#2b1d00;background:var(--v1);border-radius:99px;padding:1px 10px;font-weight:600}
+textarea{font:inherit;font-size:16px;color:inherit;width:100%;min-height:110px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:10px 14px;resize:vertical}#rvF input{width:100%}
+@media(min-width:640px){body{max-width:760px}#nav{max-width:760px}#tiles{grid-template-columns:repeat(4,minmax(0,1fr))}main,.in{max-width:none}}
+@media(min-width:960px){body{max-width:1180px}body.app{padding-inline-start:180px}
+ body.app #nav{top:0;bottom:0;inset-inline:max(0px,calc((100vw - 1180px)/2)) auto;width:180px;margin:0;grid-template-columns:none;grid-auto-rows:min-content;gap:6px;align-content:start;padding:24px 10px;border-top:0;border-inline-end:1px solid var(--line)}
+ #nav button{display:flex;gap:12px;justify-content:flex-start;align-items:center;padding:8px 14px;font-size:16px;min-height:52px;border-radius:14px}#nav [aria-current]{background:#ffffff14}#nav button:hover,#tiles button:hover,#periods button:not(.on):hover{background:#ffffff20}
+ body.app main{padding-bottom:40px}main,.in{padding-inline:28px}#mini{max-width:560px}#hn,#tq{max-width:640px}
+ #v-home:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;align-items:start}#v-home>*{grid-column:1/-1}#v-home>#live,#v-home>#newsBox{grid-column:auto}
+ #tiles{grid-template-columns:repeat(5,minmax(0,1fr))}#periods{grid-template-columns:repeat(3,minmax(0,1fr))}#types{max-width:640px}
+ #fish,#bad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}#fish>p{grid-column:1/-1}#nums{grid-template-columns:repeat(6,minmax(0,1fr))}#cmp{max-width:640px}#tideSvg,#prS{max-width:640px}
+ #logForm,#v-more{max-width:640px}}
+.stars button{display:grid;place-items:center;padding:6px}.stars .on svg{fill:var(--red);stroke:var(--red)}textarea::placeholder{color:var(--soft)}
+</style>
 <nav id="nav" aria-label="شاشات الأب"><button data-v="home"><svg class="i"><use href="#t1"/></svg>الرئيسية</button><button data-v="sea"><svg class="i"><use href="#t2"/></svg>البحر</button><button data-v="fish"><svg class="i"><use href="#t3"/></svg>السمك</button><button data-v="moon"><svg class="i"><use href="#t4"/></svg>المد والقمر</button><button data-v="log"><svg class="i"><use href="#t5"/></svg>تجربتي</button></nav>
 <script>
 {
@@ -495,7 +539,7 @@ const RG=[['مطروح',/مطروح|السلوم|سيدي براني|الضبع�
 const regOf=()=>!spot?null:med()?RG.find(g=>g[2]!=null&&spot.lon>=g[2]&&spot.lon<g[3])?.[0]||null:spot.lat>22&&spot.lat<30.1&&spot.lon>32.2&&spot.lon<37?'البحر الأحمر':null;
 const tagOf=x=>RG.filter(g=>g[1].test(x.title)).map(g=>g[0]);
 const SEAW=/بحر|البحري|أمواج|الأمواج|ملاحة|بوغاز|نوة/,CALM=/إعادة فتح|يعيد فتح|انتهاء|تحسن|جدول|مواعيد|موعد/,WARN=/اضطراب|تحذر|تحذير|تضرب|يغلق|إغلاق|غلق/;
-const prob=x=>!CALM.test(x.title)&&(WARN.test(x.title)||/عاصفة|رعد|غرق|توقف|وقف|تعليق|هياج|أمطار غزيرة/.test(x.title));
+const prob=x=>!CALM.test(x.title)&&(WARN.test(x.title)||/عاصفة|رعد|غرق|توقف|وقف|تعليق|هياج|مضطرب|تقلبات|سوء الأحوال|الطوارئ|نوة .*(تزور|تضرب)|أمطار (غزيرة|كثيفة)/.test(x.title));
 // أخبار منطقتك، وأخبار عامة للساحل كله، وأخبار مناطق تانية
 function newsCut(){const me=regOf(),o={me,mine:[],gen:[],oth:[]};if(!LV||demo)return o;for(const x of LV.news){const g=tagOf(x);if(me&&g.includes(me))o.mine.push(x);else if(!g.length&&me&&me!=='البحر الأحمر'&&(WARN.test(x.title)||/المتوسط|سواحل|السواحل/.test(x.title))&&!/جدول|مواعيد|موعد/.test(x.title))o.gen.push(x);else o.oth.push({...x,g})}return o}
 const warns=()=>{const c=newsCut();return[...c.mine,...c.gen].filter(x=>Date.now()/1e3-x.t<30*3600&&prob(x)&&WARN.test(x.title)&&SEAW.test(x.title))};
@@ -511,15 +555,24 @@ function news(){const B=$('newsBox');B.hidden=demo;if(demo)return;const c=newsCu
  $('nwN').textContent=!me||!LV?'':(fresh?`راجعت الأخبار ${ago(LV.at*1e3)}. `:'')+(P.length||c.gen.some(prob)?'':'ده معناه إن مفيش خبر منشور، مش إن البحر هادي. الحكم من الأرقام اللي فوق.');
  const D1=$('nwL').querySelector('details')?.open,dt=el('details');if(me&&c.oth.length){dt.open=!!D1;dt.append(el('summary',`أخبار من مناطق تانية (${c.oth.length})`),...c.oth.slice(0,10).map(x=>link(x,1)))}
  $('nwL').replaceChildren(...(me?[...list('في منطقتك',c.mine.slice(0,5)),...list('عام لساحل المتوسط',c.gen.slice(0,2)),...(c.oth.length?[dt]:[])]:[]))}
-function jump(v,id){go2(v);if(id)requestAnimationFrame(()=>scrollTo(0,Math.max(0,$(id).getBoundingClientRect().top+scrollY-$('top').getBoundingClientRect().height-14)))}
+function jump(v,id){go2(v);if(id&&$(id).tagName==='DETAILS')$(id).open=true;if(id)requestAnimationFrame(()=>scrollTo(0,Math.max(0,$(id).getBoundingClientRect().top+scrollY-$('top').getBoundingClientRect().height-14)))}
 async function pullLive(){tL=Date.now();try{const j=await J('https://raw.githubusercontent.com/jaguar-apps/fishing/live/live.json?'+Math.floor(Date.now()/3e5),{},9000);const N=x=>typeof x==='number'&&isFinite(x)?x:null;LV={at:N(j.at)||0,ne:(j.err||[]).some(x=>/^news/.test(x)),metar:(j.metar||[]).filter(m=>N(m.lat)!=null&&N(m.lon)!=null&&N(m.t)).map(m=>({id:String(m.id),t:m.t,lat:m.lat,lon:m.lon,wind:N(m.wind),gust:N(m.gust),dir:N(m.dir),temp:N(m.temp),wx:String(m.wx||'')})),news:(j.news||[]).filter(x=>N(x.t)&&/^https:\/\//.test(x.url)&&!/نشرة/.test(x.title)).map(x=>({t:x.t,title:String(x.title),src:String(x.src),url:x.url}))};return true}catch{return false}}
 async function pullCur(){tC=Date.now();const s0=spot;try{const j=await J(`https://api.open-meteo.com/v1/forecast?latitude=${s0.lat}&longitude=${s0.lon}&timeformat=unixtime&current=temperature_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m`,{},9000);if(s0!==spot)return false;const c=j.current;CUR={id:s0.id,t:c.time*1e3,got:Date.now(),wind:c.wind_speed_10m,gust:c.wind_gusts_10m,dir:c.wind_direction_10m,air:c.temperature_2m,mm:c.precipitation,code:c.weather_code};return true}catch{return false}}
 async function pullD(){tD=Date.now();const s0=spot,me=seq;try{const d=await forecast(s0);if(me!==seq)return false;const c=curP;D=d;db.set('F'+s0.id,d);const q=periods();sel=Math.max(0,q.findIndex(x=>x.k+x.d===c));return true}catch{return false}}
 let busy=false;
+const bg=()=>!!(S.nt&&'Notification'in window&&Notification.permission==='granted');
+// بيقارن الحكم الجديد باللي قبله لنفس المكان، وبيقول لو اتغير
+function alerts(){if(demo||!D||D.old||!spot)return;const t=T();if(!t)return;const now=Date.now(),A=db.get('al',{}),o=A[spot.id],v={},M=[],c=newsCut();
+ for(const x of periods()){if(!x.b||x.ob||x.a>now+48*HR)continue;const q=x.b.v,k=x.k+x.d;v[k]=q;if(q>=0&&o?.t===t&&o.v[k]!=null&&o.v[k]>=0&&o.v[k]!==q)M.push({bad:q<o.v[k],s:`${x.now?'دلوقتي':rel(x.d)+' '+x.n}: كان «${VT[o.v[k]]}» وبقى «${VT[q]}». ${why1(x,t)}.`})}
+ const N=[...c.mine,...c.gen].filter(x=>prob(x)&&now/1e3-x.t<12*3600),nu=o?N.filter(x=>!o.n.includes(x.url)):[];let nt=o?.nt||0;if(nu.length&&now-nt>6*HR){M.push({bad:true,s:'خبر جديد: '+nu[0].title});nt=now}
+ A[spot.id]={t,v,nt,at:now,n:LV?N.map(x=>x.url).slice(0,20):o?.n||[]};if(!LV&&!o)delete A[spot.id];const K=Object.keys(A).sort((a,b)=>A[b].at-A[a].at);K.slice(8).forEach(k=>delete A[k]);db.set('al',A);
+ if(!M.length)return;db.set('msg',{id:spot.id,at:now,bad:M.some(x=>x.bad),l:M.slice(0,3).map(x=>x.s)});chg();
+ if(document.hidden&&bg())navigator.serviceWorker?.ready.then(r=>r.showNotification(M.some(x=>x.bad)?'خلي بالك، راجع الجو تاني':'الجو اتحسن',{body:spot.n+'\n'+M.slice(0,2).map(x=>x.s).join('\n'),icon:'icon-192.png',badge:'icon-192.png',tag:'dalil',renotify:true,lang:'ar',dir:'rtl'})).catch(()=>{})}
+function chg(){const m=db.get('msg',null),e=$('chg');e.hidden=!m||demo||m.id!==spot?.id||Date.now()-m.at>12*HR;if(e.hidden)return;const d=el('div'),b=el('button','تمام');d.append(el('b',(m.bad?'خلي بالك، فيه تغيير':'فيه تغيير')+' ('+ago(m.at)+')'),...m.l.map(x=>el('p',x)));b.onclick=()=>{db.set('msg',null);chg();insU()};e.replaceChildren(d,b);$('insBar').hidden=true}
 async function pulse(force){
- if(busy||!spot||demo||!D||document.hidden||navigator.onLine===false){liveT();return}
+ if(busy||!spot||demo||!D||(document.hidden&&!bg())||navigator.onLine===false){liveT();return}
  const n=Date.now(),W=[];if(force||n-tC>5*6e4||CUR?.id!==spot.id&&n-tC>15e3)W.push(pullCur());if(force||n-tL>5*6e4)W.push(pullLive());if(force&&n-D.at>6e4||n-D.at>30*6e4&&n-tD>3*6e4)W.push(pullD());
- if(W.length){busy=true;liveT();if(!LV)news();const ok=await Promise.all(W);busy=false;if(ok.some(Boolean)&&spot&&D)render()}liveT()}
+ if(W.length){busy=true;liveT();if(!LV)news();const ok=await Promise.all(W);busy=false;if(ok.some(Boolean)&&spot&&D){render();alerts()}}liveT()}
 function liveT(){if(!spot||!D)return;const cu=CUR?.id===spot.id,t=cu?CUR.got:D.at,off=navigator.onLine===false,x=demo?'مثال للشرح':busy?'بيحدّث…':off?`مفيش نت، ${ago(t)}`:`اتحدّث ${ago(t)}`;
  document.body.classList.toggle('busy',busy);$('rf').hidden=demo;$('stat').hidden=false;$('upd').textContent=x+(demo||busy||off?'':'، كل 5 د');$('liveT').replaceChildren(el('span',null,'dot'),x+'.');
  $('upInfo').textContent=demo?'':`التحديث لوحده: تقدير مكانك كل 5 دقايق، والتوقعات كل نص ساعة (آخر مرة ${ago(D.at)}). ${LV?`المطارات والأخبار آخر تجميع ليها ${ago(LV.at*1e3)}.`:''} ولو مستعجل دوس على علامة التحديث اللي فوق.`}
@@ -622,7 +675,7 @@ function render(){
  $('chance').textContent=!t||!eg||v===0?'':'فرصة الصيد: '+['ضعيفة','متوسطة','كويسة','واعدة'][c];
  // العدة
  $('gear').textContent=!t?'':v===0?'مش وقت نزول. وفّر الطُعم لوقت أهدى.':t==='nile'?(g>30?'الريح هتحرك الفلة. ارمي حداف خفيف 30–50 جرام.':'فلة خفيفة، أو حداف 30–50 جرام على القاع.'):t==='sand'?(w>.7||g>25?'ارمي حداف بتقل بمخالب 120–150 جرام. الفلة مش هتثبت.':'ارمي حداف بتقل 80–100 جرام.'):(w>.5||g>25?'ارمي حداف، الفلة هتتجرف على الصخر. البس جزمة مابتزحلقش وابعد عن الطرف.':'ارمي فلة جنب الصخور، أو حداف لبعيد. البس جزمة مابتزحلقش.');
- document.body.classList.add('app');document.body.dataset.p=p.sc||slot(Math.max(r.t,p.a));if(!document.body.dataset.v)go2('home',1);live(t);tideHamal(t,p,r);moonBox(p,r);mini(L,t);
+ document.body.classList.add('app');document.body.dataset.p=p.sc||slot(Math.max(r.t,p.a));if(!document.body.dataset.v)go2('home',1);live(t);tideHamal(t,p,r);moonBox(p,r);mini(L,t);chg();
  tiles(t,p,r,w,F,nx,sp,sw,dp);baits(t,F);
  $('fish').replaceChildren(...(!eg?[el('p','ترشيحات السمك متظبطة على ساحل مصر على المتوسط والدلتا بس. الطقس والبحر شغالين هنا عادي.')]:!t?[el('p','جاوب على سؤال "انت واقف على إيه؟" اللي فوق الأول.')]:!F.length?[el('p','مفيش ترشيح واضح للشهر ده في المكان ده.')]:(()=>{const card=({f,have,fit,act})=>{const e=el('div',null,'fish'),d=el('div');d.append(el('h3',f.n),el('p',(have.length?'من اللي معاك: '+have.slice(0,3).join(' أو ')+(f.live&&have.some(isS)?(S.alive?'، والحي أحسن حاجة ليه':'، ولو حي يبقى أحسن'):''):'جيبله: '+f.b.slice(0,3).join(' أو '))+'. '+f.t+'.'),el('p',f.x+(fit?'':' الموج دلوقتي مش الأنسب ليه.')+(act?'':' نشاطه أقل في الفترة دي.'),'soft'));e.append(pic(f),d);return e},A=F.filter(x=>x.have.length),B=F.filter(x=>!x.have.length),o=[];
   if(A.length)o.push(el('p','على حسب الطُعم اللي معاك:'),...A.slice(0,6).map(card));if(S.baits.length&&!A.length)o.push(el('p','الطُعم اللي اخترته مش مناسب لسمك الموسم هنا.'));if(B.length)o.push(el('p',S.baits.length?'لو جبت طُعم تاني:':'اختار الطُعم اللي معاك من فوق، وده السمك اللي في موسمه هنا:'),...B.slice(0,A.length?3:6).map(card));return o})()));
@@ -631,7 +684,7 @@ function render(){
  const age=Math.round((Date.now()-D.at)/HR);$('src').textContent=`المصدر: ${D.src.join(' و')}. آخر تحديث: ${new Date(D.at).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}.${D.old?' مفيش نت، ودي آخر أرقام محفوظة'+(age?' من '+hs(age):'')+'.':''}`;
  if(D.old)$('why').textContent+=' مفيش نت، ودي آخر أرقام محفوظة.'}
 function tiles(t,p,r,w,F,nx,sp,sw,dp){const nile=t==='nile',d8=d=>d==null?'':' '+WN[((Math.round(d/45)%8)+8)%8],c=newsCut(),np=c.mine.filter(prob).length,ns=c.me&&LV&&!LV.ne&&Date.now()/1e3-LV.at<4*3600,tb=$('baitTip');
- const A=[!nile&&['t2','الموج',(w<0?'؟':n1(w)+' م')+d8(r.wd),'sea','n2'],['wd1','الريح',n0(r.wind)+' كم/س'+d8(r.dir),'sea','n2'],['clk','ساعة بساعة','كل الأرقام','home','hrT'],!nile&&['tide','المد والجزر',nx?nx.replace('حوالي ',''):'المواعيد','moon','n4a'],['t4','حمل أو فساد',hm(p.d)==='انتقالي'?'بينهم':hm(p.d),'moon','n4'],['t3','السمك',F[0]?.f.n||'المحتمل','fish','hFi'],['hook','الطُعم','الأنسب هنا','fish','n3'],['rod','العدة','ترمي بإيه','fish','hGe'],['wrn','المخاطر','خد بالك من','fish','hRi'],['strm','النوات','الجدول والحالة','moon','hNw'],!demo&&['nws','الأخبار',np?'فيه مشكلة':c.gen.some(prob)?'تحذير عام':ns?'مفيش مشاكل':'منطقتك','home','newsBox'],['gau','الضغط',dp==null?'المنحنى':dp<-1.5?'بينزل':dp>1.5?'بيطلع':'ثابت','sea','hPr'],['lay','المصادر',sp>7||sw>.4?'مختلفة':'متفقة','sea','hAg'],['clk','فترات القمر','مواعيد النشاط','moon','hSo'],['t5','سجّل تجربتك',LG.length?nT(LG.length):'ابدأ','log']].filter(Boolean);
+ const A=[!nile&&['t2','الموج',(w<0?'؟':n1(w)+' م')+d8(r.wd),'sea','n2'],['wd1','الريح',n0(r.wind)+' كم/س'+d8(r.dir),'sea','n2'],['clk','ساعة بساعة','كل الأرقام','home','hrT'],!nile&&['tide','المد والجزر',nx?nx.replace('حوالي ',''):'المواعيد','moon','n4a'],['t4','حمل أو فساد',hm(p.d)==='انتقالي'?'بينهم':hm(p.d),'moon','n4'],['t3','السمك',F[0]?.f.n||'المحتمل','fish','hFi'],['hook','الطُعم','الأنسب هنا','fish','n3'],['rod','العدة','ترمي بإيه','fish','hGe'],['wrn','المخاطر','خد بالك من','fish','hRi'],['strm','النوات','الجدول والحالة','moon','hNw'],!demo&&['nws','الأخبار',np?'فيه مشكلة':c.gen.some(prob)?'تحذير عام':ns?'مفيش مشاكل':'منطقتك','home','newsBox'],['gau','الضغط',dp==null?'المنحنى':dp<-1.5?'بينزل':dp>1.5?'بيطلع':'ثابت','sea','hPr'],['lay','المصادر',sp>7||sw>.4?'مختلفة':'متفقة','sea','hAg'],['clk','فترات القمر','مواعيد النشاط','moon','hSo'],['t5','سجّل تجربتك',LG.length?nT(LG.length):'ابدأ','log'],['bell','التنبيهات',bg()?'شغالة':'مقفولة','more','hBe'],['star','قول رأيك','بيهمنا','more','pgRv'],['inf','عن الدليل','مين إحنا','more','pgAb']].filter(Boolean);
  $('tiles').replaceChildren(...A.map(([i,n,v,a,b])=>{const e=el('button');e.append(ic(i),el('b',n),el('small',v));e.onclick=()=>jump(a,b);return e}))}
 function pic(f){const a=el('a',null,'ph');a.dataset.k=f.k;a.innerHTML='<svg viewBox="0 0 62 34" aria-hidden="true"><path d="M4 17C14 3 34 2 46 15L59 5c-3 8-3 16 0 24L46 19C34 32 14 31 4 17z" fill="#8fd6d8"/><path d="M20 7c3 6 3 14 0 20" fill="none" stroke="#17707f" stroke-width="2"/><circle cx="13" cy="14" r="2.200" fill="#063b4a"/></svg>';a.title=f.n;return a}
 let phT=0;function photos(){
@@ -792,7 +845,7 @@ function logs(){
 $('clrV').onclick=()=>{S.spots=S.spots.filter(x=>x.fav);if(!S.spots.some(x=>x.id===S.last))S.last=null;save();prune();mine();ask(0)};
 $('rst').onclick=()=>{$('rstBox').hidden=!$('rstBox').hidden};$('rs0').onclick=()=>{$('rstBox').hidden=true};
 $('rs1').onclick=()=>{S={spots:S.spots.filter(x=>x.fav),baits:[],custom:[],last:null,alive:false};db.set('dalil',S);try{Object.keys(localStorage).filter(k=>/^[fFg]\d+$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()};
-$('rs2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ المفضلة والتجارب هتتمسح';return}try{['dalil','log','ph','obs'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>/^[fFg]\d+$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()};
+$('rs2').onclick=e=>{const b=e.currentTarget;if(!b.dataset.s){b.dataset.s=1;b.textContent='متأكد؟ المفضلة والتجارب هتتمسح';return}try{['dalil','log','ph','obs','al','msg'].forEach(k=>localStorage.removeItem(k));Object.keys(localStorage).filter(k=>/^[fFg]\d+$/.test(k)).forEach(k=>localStorage.removeItem(k))}catch{}location.reload()};
 logs();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pulse()});addEventListener('online',()=>pulse(true));setInterval(()=>pulse(),1e4);
 $('rf').onclick=()=>pulse(true);
@@ -805,9 +858,20 @@ function closeP(){if(document.body.classList.contains('app'))$('picker').hidden=
 $('pkX').onclick=closeP;document.addEventListener('pointerdown',e=>{if(document.body.classList.contains('app')&&!$('picker').hidden&&!e.target.closest('#picker,#where'))closeP()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeP()});
 function mini(L,t){const p=L[sel],q=t&&p.b?p.b.v:-1;{const b=el('b',null,LC(q)),i1=p.d-dk(Date.now());b.append(ic(VI(q)),q<0?'مش مؤكد':VT[q]);$('mT').replaceChildren(b,el('span',`${i1<2?rel(p.d)+' '+dd(p.d,{day:'numeric',month:'long'}):dd(p.d,{weekday:'long',day:'numeric',month:'long'})}، ${p.now?'دلوقتي':p.n}`))}$('pv').disabled=sel<=0;$('nx').disabled=sel>=L.length-1;$('pv').onclick=()=>{sel--;render()};$('nx').onclick=()=>{sel++;render()};$('mT').onclick=()=>go2('home')}
-let bip=null;const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
-$('insT').textContent=alone?'الأب متثبت على موبايلك.':/iPhone|iPad/.test(navigator.userAgent)?'في Safari: دوس زرار المشاركة، وبعدها "إضافة إلى الشاشة الرئيسية". هيفتح زي أي تطبيق.':'من قايمة المتصفح اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".';
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;$('ins').hidden=false});$('ins').onclick=async()=>{if(bip){bip.prompt();await bip.userChoice;bip=null;$('ins').hidden=true}};
+let bip=null;const alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone,UA=navigator.userAgent,ios=/iPhone|iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),pc=!ios&&!/Android/.test(UA);
+const insU=()=>{$('insBar').hidden=!!(alone||S.noIns||location.protocol!=='https:'&&location.hostname!=='localhost');$('ins').hidden=!bip;$('insT').textContent=alone?'الأب متثبت على جهازك.':bip?'دوس الزرار، وهيفتح بعدها زي أي تطبيق.':ios?'على الآيفون: افتح اللينك في Safari، دوس زرار المشاركة، وبعدها "إضافة إلى الشاشة الرئيسية".':pc?'على الكمبيوتر: افتح اللينك في Chrome أو Edge، ودوس علامة التثبيت اللي في آخر خانة العنوان فوق.':'على الأندرويد: من قايمة Chrome اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".'};
+const insDo=async()=>{if(bip){const b=bip;bip=null;b.prompt();await b.userChoice;insU()}else{if(document.body.classList.contains('app'))jump('more','hIn');else $('insBar').firstElementChild.textContent=$('insT').textContent}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;insU()});addEventListener('appinstalled',()=>{S.noIns=1;db.set('dalil',S);insU()});$('ins').onclick=insDo;$('insGo').onclick=insDo;$('insNo').onclick=()=>{S.noIns=1;db.set('dalil',S);insU()};insU();
+function ntU(){const ok='Notification'in window&&'serviceWorker'in navigator,b=$('ntB'),on=bg();b.hidden=!ok||Notification.permission==='denied';b.className='wide'+(on?'':' main');b.replaceChildren(ic('bell'),on?'اقفل التنبيهات':'شغّل التنبيهات');
+ $('ntT').textContent=!ok?(ios?'على الآيفون ثبّت الأب الأول، وبعدها التنبيهات تظهر هنا.':'المتصفح ده مابيدعمش التنبيهات. التغييرات هتظهرلك أول ما تفتح الأب.'):Notification.permission==='denied'?'التنبيهات مقفولة من إعدادات المتصفح. افتحها من هناك لو عايزها.':(on?'شغالة. ':'')+'هننبهك لو الحكم اتغير في مكانك خلال يومين، أو نزل تحذير يخص منطقتك. بتوصلك والأب مفتوح في الخلفية. لو قفلته خالص، هتلاقي التغيير أول ما تفتحه.'}
+$('ntB').onclick=async()=>{if(bg())S.nt=0;else{const p=await Notification.requestPermission();S.nt=p==='granted'?1:0}db.set('dalil',S);ntU();if(D)render()};ntU();
+const LINK='https://jaguar-apps.github.io/fishing/',WA='';
+const send=async(t,b)=>{try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);b.textContent='اتنسخ، الزقه في أي شات'}}catch{}};
+$('shB').onclick=e=>send('دليل الصياد: حالة البحر والريح والموج والمد، وتنزل تصطاد ولا لأ.\n'+LINK,e.currentTarget);
+{let rt=0;const F=$('rvF'),st=el('div',null,'stars'),tx=el('textarea'),nm=el('input'),b=el('button','ابعت رأيك','main wide'),m=el('p',null,'soft');m.setAttribute('role','status');tx.maxLength=600;tx.placeholder='إيه اللي عجبك، وإيه اللي ناقص؟';tx.setAttribute('aria-label','رأيك');nm.maxLength=40;nm.placeholder='اسمك (اختياري)';nm.setAttribute('aria-label','اسمك');nm.style.marginTop='8px';
+ const dr=()=>st.replaceChildren(...[1,2,3,4,5].map(i=>{const x=el('button',null,i<=rt?'on':'');x.append(ic('star',i+' من 5'));x.setAttribute('aria-pressed',i===rt);x.onclick=()=>{rt=i;dr()};return x}));dr();
+ b.onclick=()=>{if(!rt)return m.textContent='اختار عدد النجوم الأول.';m.textContent='';const t=['رأيي في دليل الصياد (نسخة 3.2)','التقييم: '+rt+' من 5',tx.value.trim(),nm.value.trim()?'الاسم: '+nm.value.trim():''].filter(Boolean).join('\n');if(WA)open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener');else send(t,b)};
+ F.append(el('p','تقييمك كام من 5؟'),st,el('p'),tx,nm,b,m)}
 {const Z=[1,1.15,1.3],set=()=>{const m=S.zm||0;$('top').style.zoom=[1,1.05,1.1][m];$('hero').style.zoom=Z[m];document.querySelector('main').style.zoom=Z[m];for(const b of $('zoom').children){b.className=+b.dataset.z===m?'on':'';b.setAttribute('aria-pressed',+b.dataset.z===m)}};$('zoom').onclick=e=>{const z=e.target.dataset.z;if(z!=null){S.zm=+z;db.set('dalil',S);set()}};set()}
 $('demoBox').hidden=location.protocol==='https:'&&self===top;sky('night',moon(Date.now()),.5);mine();function ask(y){$('same').hidden=!y;$('newBox').hidden=!!y}
 {const l=S.spots.find(s=>s.id===S.last);if(l){ask(1);$('big').textContent='نفس المكان؟';$('why').textContent=`آخر مرة كنت في ${l.n}.`;$('sameY').textContent='أيوه، '+l.n;$('sameY').onclick=()=>{ask(0);use(l)};$('sameN').onclick=()=>{ask(0);$('big').textContent='هتصطاد فين؟';$('why').textContent='حدد مكانك الجديد، أو اختار من أماكنك.'}}}
