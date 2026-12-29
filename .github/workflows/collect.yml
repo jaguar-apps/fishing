@@ -1,11 +1,11 @@
-name: live data
+name: sea news
 on:
   schedule:
-    - cron: "11,26,41,56 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["tools/live.py", ".github/workflows/live.yml"]
+    paths: ["tools/live.py", ".github/workflows/collect.yml"]
 permissions:
   contents: write
 concurrency: live
