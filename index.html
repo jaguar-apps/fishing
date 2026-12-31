@@ -438,7 +438,7 @@ body.app main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  <p><b>سلامتك:</b> الأب بيساعدك تقرر، ومابيضمنش البحر. لو عينك شايفة خطر أو الجهات الرسمية حذرت، ماتنزلش حتى لو الأب قال «انزل». الإسعاف 123.</p></div></details>
 <details class="ac" id="pgNw"><summary><svg class="i"><use href="#rfi"/></svg>الجديد في النسخة دي</summary><div><ul class="li"><li>جديد في صفحة السمك: «اللي نعرفه، واللي لسه»، عن الليل والشمس والمد والفساد والعكارة والسد.</li><li>حساب الصيد اتصلّح: البحر الهادي مابقاش يرفع النسبة لوحده، والليل بقى محسوب للقاروص في الشتا، والقمر وزنه قل.</li><li>لو ماصطدتش، النسبة بتنزل شوية في منطقتك لمدة يومين.</li><li>اتجاه الريح بالعربي: من شمال غربي إلى جنوب شرقي، والاسم القديم صغير جنبه.</li><li>في التسجيل: «سمك صغير بس»، والساعة، والعكارة، والسد، وأكتر من طُعم وقاع وطريقة.</li><li>الدايرة أصغر، وتحريك الشاشة مابقاش يغيّر الساعة. اسحب النقطة البيضا، أو دوس على الساعة.</li><li>حرارة الجو: الرقم الحقيقي، وبتحس بيها كام، وفيه صقيع ولا لأ، وتلبس إيه.</li><li>تنبيه لو الجو هيبرد بكرة أو بعده.</li><li>دايرة اليوم: حرّك الساعة وشوف الموج والريح والمد وفرصة الصيد بيتغيروا.</li><li>فرصة الصيد بـ3 حسابات: حركة المية والنور، والبحر والجو، والقمر.</li><li>تسجيل سريع: كنت فين، واصطدت ولا لأ. بيشتغل من غير نت.</li><li>أماكن صيد معروفة تختار منها، في دمياط وراس البر وإسكندرية وباقي الساحل.</li><li>زرار يجيب أحدث أخبار منطقتك.</li></ul></div></details>
  <div id="foot" class="soft">
-  <p><b>دليل الصياد، نسخة 4.2</b> (1 يناير 2027)</p>
+  <p><b>دليل الصياد، نسخة 4.2.1</b> (1 يناير 2027)</p>
   <p id="src"></p>
   <h2>المراجع</h2>
   <p>التوقعات دي مجهود بشر ونماذج أرصاد، مش حقيقة مؤكدة. الغيب لا يعلمه إلا الله، والرزق والتوفيق بالله سبحانه وتعالى. تحذيرات الأرصاد والموانئ الرسمية أهم من الأب.</p>
@@ -540,7 +540,7 @@ const VS=['بلاش','بحذر','مناسب'];
 const VT=['بلاش','خد بالك','انزل'];
 const sea=['sand','rocks','mix','jetty'],all=[...sea,'nile'];
 // الطعوم: الاسم والأماكن
-const BAIT=[['دود حشف',all],['دود أبو جراب',all],['دود سحلي',all],['دود أبيض',all],['دود إسماعيلاوي',all],['دود نار',all],['دود أرض',['nile']],['جمبري برغوت',all],['جمبري عقر',sea],['جمبري نطاط',sea],['جمبري بلنص',sea],['جمبري شيكال',sea],['جمبري شطنارة',sea],['جمبري قزاز',sea],['جمبري خشابي',sea],['حنش',sea],['سردين',sea],['شرايح سمك',all],['سبيط',sea],['قواقع (بكلاويز)',sea],['عجين',['nile','jetty','rocks','mix']]];
+const BAIT=[['دود حشف',all],['دود أبو جراب',all],['دود سحلي',all],['دود أبيض',all],['دود إسماعيلاوي',all],['دود نار',all],['دود أرض',['nile']],['جمبري برغوت',all],['جمبري عقر',sea],['جمبري نطاط',sea],['جمبري بلنص',sea],['جمبري شيكال',sea],['جمبري شطنارة',sea],['جمبري قزاز',sea],['جمبري خشابي',sea],['حنش',sea],['سردين',sea],['شرايح سمك',all],['سبيط',sea],['بقاليطس',sea],['عجين',['nile','jetty','rocks','mix']]];
 const W1=['دود حشف','دود أبو جراب','دود سحلي','دود أبيض','دود نار'],G1=['جمبري عقر','جمبري برغوت','جمبري خشابي'],G2=['جمبري نطاط','جمبري بلنص','جمبري شيكال','جمبري شطنارة','جمبري قزاز'];
 const isS=b=>b.startsWith('جمبري');
 // m شهور، w موج مناسب، n نشيط في فترات
@@ -1062,7 +1062,7 @@ $('shQ').oninput=()=>{$('shN').replaceChildren();shop()};$('shR').oninput=()=>sh
 $('shG').onclick=()=>{const v=$('shQ').value.trim(),L=shK==='bait'?allB():allG();if(!nz(v)){$('shN').textContent='اكتب اسم الحاجة، أو اختار من الأسماء.';return}const t=twin(v,L),pick=x=>{$('shQ').value=x;$('shN').replaceChildren();shop();shRes(x)};if(t.same)return pick(t.same);if(t.near)return ask2($('shN'),t.near,()=>pick(t.near),()=>shAdd(v));const b=el('button',`ضيف «${v}»`);b.onclick=()=>shAdd(v);$('shN').replaceChildren('الاسم ده مش عندنا. ',b)};
 $('toSh').append(ic('cart'),'ناقصك طُعم؟ شوف مين قريب');$('toSh').onclick=()=>{shK='bait';shop();shTab(2);jump('shop')};shop();
 /* ---------- نسخة جديدة ---------- */
-const VER='4.2',vn=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
+const VER='4.2.1',vn=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
 function toast(x,L){const t=$('toast');t.hidden=false;t.replaceChildren(el('span',x),...L.map(([n,f1])=>{const b=el('button',n);b.onclick=()=>{t.hidden=true;f1&&f1()};return b}))}
 async function verC(){try{const j=await J('version.json?'+Date.now(),{cache:'no-store'},8000);if(vn(j.v)>vn(VER))toast(`نزلت نسخة جديدة ${j.v} من الدليل`,[['حدّث',async()=>{toast('بيحدّث…',[]);try{await(await navigator.serviceWorker?.getRegistration())?.update();await fetch('./',{cache:'reload'})}catch{}location.reload()}],['بعدين']])}catch{}}
 {const o=db.get('ver',null);if(o!==VER){db.set('ver',VER);if(o||S.spots.length)toast(`الدليل اتحدّث لنسخة ${VER}`,[['إيه الجديد؟',()=>{if(document.body.classList.contains('app'))jump('more','pgNw');else toast(newT(),[['تمام']])}],['تمام']])}}
