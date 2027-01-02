@@ -1,5 +1,5 @@
 // بيخلي الأب يفتح من غير نت. أرقام التوقعات بيحفظها الأب نفسه.
-const C='dalil-26',CORE=['./','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png','fonts/alexandria-arabic.woff2','fonts/alexandria-latin.woff2'];
+const C='dalil-27',CORE=['./','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png','fonts/alexandria-arabic.woff2','fonts/alexandria-latin.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dalil-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
